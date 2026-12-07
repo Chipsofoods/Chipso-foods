@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +7,7 @@
     <meta name="google-site-verification" content="839lNAHnmsqWzQ4oZ_fe86ozV4sQ5skM2SvBcgwh84Q" />
     <meta name="keywords" content="Chipso snacks, Chipso foods, Kerala snacks, best snacks Kerala, snacks Kottayam, snacks Erattupetta, Erattupetta traditional snacks, banana chips Kerala, best banana chips Kottayam, crispy banana chips Erattupetta, jackfruit chips, tapioca chips Kerala, kappa chips Kottayam, traditional murukku, special murukku Erattupetta, spicy mixture Kerala, achappam Kottayam, kuzhalappam Erattupetta, unhiyappam, tasty snacks Kerala, homemade snacks Kottayam, organic snacks Erattupetta, bulk snacks wholesale Kottayam, best food products Kerala, traditional Kerala snacks shop, evening snacks, kids favorite snacks, healthy snacks Kerala, premium quality snacks, Chipso snaxx, local snacks Kottayam, authentic Kerala snacks,  oil chips Kerala, crunchy snacks, party snacks Kottayam, festival snacks Kerala, best seller snacks Erattupetta, top rated snacks Kottayam, daily fresh snacks, wholesale snacks distributor Kerala, traditional taste of Kerala, Erattupetta food items, premium banana chips, spicy tapioca chips, special Kerala mixture, crunchy murukku, best snack brand Kottayam, Chipso Foods official, Kerala snack factory, organic banana chips, spicy banana chips, sharkara varatti, Kerala bakery items, traditional sweets Kerala, special achappam, karasev, thattai snacks, mixtures Kottayam, premium quality murukku, tasty kappa chips, fresh potato chips Kerala, local food products Erattupetta, best snacks manufacturer Kerala, bulk food supplier Kottayam, tasty evening snacks, tea time snacks Kerala, crunchy snacks distributor, homemade taste snacks, natural coconut oil snacks, pure coconut oil chips, traditional recipe snacks, top snacks brand Kottayam, verified snacks supplier, trusted snacks brand Kerala, special festival snacks, corporate snacks supply, fresh and crispy snacks, premium snack packs, pocket friendly snacks, 150g snack packets, Chipso official website, Kottayam food items, Kerala traditional snack hub, Chipso Foods Kottayam, Chipso Foods Erattupetta, top snack makers in Kerala, fresh coconut oil banana chips, special celebration snacks Kerala, festival special snacks Kottayam">
     <meta name="description" content="Explore authentic and fresh Kerala snacks from Chipso Foods. Banana chips, murukku, tapioca chips, mixtures, and traditional delicacies crafted in Kottayam.">
-    <link rel="icon" type="image/jpeg" href="logo.png">
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -411,8 +410,8 @@
             cursor: pointer; transition: border-color 0.3s ease;
         }
         .mobile-intro-logo {
-    display: none;
-}
+            display: none;
+        }
 
         .chat-input-field:hover { border-color: var(--cyan-accent); }
 
@@ -669,7 +668,6 @@
         @media (max-width: 600px) {
             #splash-screen { display: none !important; }
 
-            /* Flat non-sticky header on mobile */
             header,
             header.flipkart-intro,
             header.flipkart-compact {
@@ -726,7 +724,6 @@
                 font-size: 0.92rem !important;
             }
 
-            /* Floating pill nav (Instagram / iOS style) */
             nav {
                 position: fixed !important;
                 bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
@@ -775,134 +772,134 @@
                 bottom: calc(160px + env(safe-area-inset-bottom, 0px)); height: 70vh; max-height: 520px;
             }
         }
-        /* --- FLIPKART INTRO & COMPACT HEADER (MOBILE <= 600px) --- */
-@media (max-width: 600px) {
-    #splash-screen { display: none !important; }
-    #main-content { filter: none !important; }
 
-    header.flipkart-intro .chipso-title {
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        width: 100%;
-    }
+        @media (max-width: 600px) {
+            #splash-screen { display: none !important; }
+            #main-content { filter: none !important; }
 
-    header.flipkart-intro .mobile-intro-logo {
-        display: block !important;
-        width: min(62vw, 240px) !important;
-        height: auto !important;
-        max-height: 40vh !important;
-        object-fit: contain !important;
-        border-radius: 0 !important;
-        border: none !important;
-        box-shadow: none !important;
-        background: transparent !important;
-        filter: drop-shadow(0 10px 22px rgba(80, 20, 0, 0.35));
-        animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-    }
+            header.flipkart-intro .chipso-title {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                width: 100%;
+            }
 
-    header.flipkart-intro .chipso-title span { display: none !important; }
-    header.flipkart-compact .mobile-intro-logo { display: none !important; }
-    header.flipkart-compact .chipso-title span { display: inline-block !important; }
+            header.flipkart-intro .mobile-intro-logo {
+                display: block !important;
+                width: min(62vw, 240px) !important;
+                height: auto !important;
+                max-height: 40vh !important;
+                object-fit: contain !important;
+                border-radius: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                background: transparent !important;
+                filter: drop-shadow(0 10px 22px rgba(80, 20, 0, 0.35));
+                animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+            }
 
-    header.flipkart-intro {
-        position: fixed !important;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        z-index: 9998;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(135deg, #ff8c00 0%, #ff4500 100%) !important;
-        padding: 20px;
-        box-sizing: border-box;
-    }
+            header.flipkart-intro .chipso-title span { display: none !important; }
+            header.flipkart-compact .mobile-intro-logo { display: none !important; }
+            header.flipkart-compact .chipso-title span { display: inline-block !important; }
 
-    header.flipkart-intro .chipso-title {
-        font-size: 15vw !important;
-    }
+            header.flipkart-intro {
+                position: fixed !important;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                z-index: 9998;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(135deg, #ff8c00 0%, #ff4500 100%) !important;
+                padding: 20px;
+                box-sizing: border-box;
+            }
 
-    header.flipkart-intro h2 {
-        text-align: center !important;
-        width: 100% !important;
-        padding-left: 2px !important;
-        font-size: 1.2rem !important;
-        letter-spacing: 2px !important;
-        margin-top: 4px !important;
-        margin-bottom: 8px !important;
-        color: #ffffff !important;
-    }
+            header.flipkart-intro .chipso-title {
+                font-size: 15vw !important;
+            }
 
-    header.flipkart-intro p.tagline {
-        display: none !important;
-    }
+            header.flipkart-intro h2 {
+                text-align: center !important;
+                width: 100% !important;
+                padding-left: 2px !important;
+                font-size: 1.2rem !important;
+                letter-spacing: 2px !important;
+                margin-top: 4px !important;
+                margin-bottom: 8px !important;
+                color: #ffffff !important;
+            }
 
-    header.flipkart-intro .header-profile-container {
-        display: none !important;
-    }
+            header.flipkart-intro p.tagline {
+                display: none !important;
+            }
 
-    header.flipkart-intro .insta-sticker-panel {
-        display: flex !important;
-    }
+            header.flipkart-intro .header-profile-container {
+                display: none !important;
+            }
 
-    header.flipkart-compact {
-        padding: 12px 0px 0px 0px !important;
-        height: auto !important;
-        position: sticky !important;
-        top: 0;
-        z-index: 1001;
-        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
-        border-bottom: 3px solid var(--primary-orange) !important;
-        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
-        text-align: center !important;
-        padding-bottom: 10px !important;
-    }
+            header.flipkart-intro .insta-sticker-panel {
+                display: flex !important;
+            }
 
-    header.flipkart-compact .header-top-row {
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 8px !important;
-        width: 100% !important;
-        padding-left: 16px !important;
-        padding-right: 16px !important;
-        box-sizing: border-box !important;
-    }
+            header.flipkart-compact {
+                padding: 12px 0px 0px 0px !important;
+                height: auto !important;
+                position: sticky !important;
+                top: 0;
+                z-index: 1001;
+                background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+                border-bottom: 3px solid var(--primary-orange) !important;
+                box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+                text-align: center !important;
+                padding-bottom: 10px !important;
+            }
 
-    header.flipkart-compact .chipso-title {
-        font-size: 2rem !important;
-        line-height: 1 !important;
-        filter: none;
-        justify-content: center !important;
-    }
+            header.flipkart-compact .header-top-row {
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 8px !important;
+                width: 100% !important;
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+                box-sizing: border-box !important;
+            }
 
-    header.flipkart-compact h2 {
-        display: block !important;
-        width: 100% !important;
-        text-align: center !important;
-        font-size: 0.9rem !important;
-        color: #fbbf24 !important;
-        letter-spacing: 2px !important;
-        padding-left: 2px !important; /* balances trailing letter-spacing so "foods" is truly centered */
-        margin: 2px 0 0 0 !important;
-        font-weight: 700 !important;
-        text-transform: lowercase !important;
-    }
+            header.flipkart-compact .chipso-title {
+                font-size: 2rem !important;
+                line-height: 1 !important;
+                filter: none;
+                justify-content: center !important;
+            }
 
-    header.flipkart-compact .header-profile-container {
-        display: block !important;
-        position: absolute;
-        right: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-    }
+            header.flipkart-compact h2 {
+                display: block !important;
+                width: 100% !important;
+                text-align: center !important;
+                font-size: 0.9rem !important;
+                color: #fbbf24 !important;
+                letter-spacing: 2px !important;
+                padding-left: 2px !important;
+                margin: 2px 0 0 0 !important;
+                font-weight: 700 !important;
+                text-transform: lowercase !important;
+            }
 
-    header.flipkart-compact .insta-sticker-panel {
-        display: none !important;
-    }
-}
+            header.flipkart-compact .header-profile-container {
+                display: block !important;
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            header.flipkart-compact .insta-sticker-panel {
+                display: none !important;
+            }
+        }
 
         /* --- EXTRA POLISH --- */
         img { -webkit-user-drag: none; }
@@ -915,11 +912,9 @@
         .product-card:hover .product-img img { transform: scale(1.05); }
         section[id] { scroll-margin-top: 70px; }
 
-        /* Scroll reveal */
         .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
         .reveal.in { opacity: 1; transform: translateY(0); }
 
-        /* Chat typing indicator */
         .typing-dots { display: inline-flex; gap: 4px; align-items: center; padding: 4px 2px; }
         .typing-dots i {
             width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; display: block;
@@ -1046,7 +1041,7 @@
                     <div>
                         <div class="product-img">
                             <span class="pack-badge">150g Pack</span>
-                            <img src="joystick.png" alt="Classic Kerala Banana Chips" >
+                            <img src="joystick.png" alt="Classic Kerala Banana Chips">
                         </div>
                         <h3>Joystick</h3>
                         <p class="product-desc">Thinly sliced ripe Nendran bananas fried to golden perfection in pure oil with a light touch of salt.</p>
@@ -1058,11 +1053,11 @@
                 </div>
 
                 <!-- Product 2 -->
-               <div class="product-card">
+                <div class="product-card">
                     <div>
                         <div class="product-img">
                             <span class="pack-badge">150g Pack</span>
-                            <img src="palak.png" alt="Sharkara Varatti" >
+                            <img src="palak.png" alt="Sharkara Varatti">
                         </div>
                         <h3>Palak</h3>
                         <p class="product-desc">Thick-cut Nendran banana bites coated in rich dark jaggery, dry ginger, and cardamom spice.</p>
@@ -1073,13 +1068,12 @@
                     </div>
                 </div>
 
-
                 <!-- Product 3 -->
                 <div class="product-card">
                     <div>
                         <div class="product-img">
                             <span class="pack-badge">150g Pack</span>
-                            <img src="laysmurukku.jpg" alt="Traditional Kerala Murukku" >
+                            <img src="laysmurukku.png" alt="Traditional Kerala Murukku">
                         </div>
                         <h3>Murukku</h3>
                         <p class="product-desc">Traditional spiral crunchy snack made from roasted rice flour, sesame seeds, and cumin.</p>
@@ -1095,7 +1089,7 @@
                     <div>
                         <div class="product-img">
                             <span class="pack-badge">150g Pack</span>
-                            <img src="kanthari.png" alt="Kerala Spicy Mixture" >
+                            <img src="kanthari.png" alt="Kerala Spicy Mixture">
                         </div>
                         <h3>Kanthari Murukku</h3>
                         <p class="product-desc">A flavorful blend of crispy sev, boondi, roasted peanuts, and fragrant fried curry leaves.</p>
@@ -1111,7 +1105,7 @@
                     <div>
                         <div class="product-img">
                             <span class="pack-badge">150g Pack</span>
-                            <img src="butter.png" alt="Crispy Rose Cookies Achappam" >
+                            <img src="butter.png" alt="Crispy Rose Cookies Achappam">
                         </div>
                         <h3>Butter Murukku</h3>
                         <p class="product-desc">Delicate, flower-shaped traditional Kerala rose cookies crafted with coconut milk and black sesame.</p>
@@ -1123,11 +1117,11 @@
                 </div>
 
                 <!-- Product 6 -->
-                 <div class="product-card">
+                <div class="product-card">
                     <div>
                         <div class="product-img">
                             <span class="pack-badge">150g Pack</span>
-                            <img src="logo.jpg" alt="Bites" >
+                            <img src="bingo.png" alt="Bites">
                         </div>
                         <h3>Bites</h3>
                         <p class="product-desc">Thick-cut Nendran banana bites coated in rich dark jaggery, dry ginger, and cardamom spice.</p>
@@ -1137,12 +1131,13 @@
                         <span class="tag">Festival Special</span>
                     </div>
                 </div>
+
                 <!-- Product 7 -->
                 <div class="product-card">
                     <div>
                         <div class="product-img">
                             <span class="pack-badge">150g Pack</span>
-                            <img src="bingo.png" alt="Bingo" >
+                            <img src="bingo.png" alt="Bingo">
                         </div>
                         <h3>Bingo</h3>
                         <p class="product-desc">Thick-cut Nendran banana bites coated in rich dark jaggery, dry ginger, and cardamom spice.</p>
@@ -1153,10 +1148,6 @@
                     </div>
                 </div>
             </div>
-               
-
-                <!-- Product 8 -->
-                
         </section>
 
         <section id="about" class="about-section">
@@ -1326,24 +1317,24 @@
                 chatBody.scrollTop = chatBody.scrollHeight;
             }, 600);
         }
+
         document.addEventListener("DOMContentLoaded", function () {
-    const header = document.getElementById("mainHeader");
-    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+            const header = document.getElementById("mainHeader");
+            const isMobile = window.matchMedia("(max-width: 600px)").matches;
 
-    if (isMobile && header) {
-        header.classList.remove("flipkart-compact");
-        header.classList.add("flipkart-intro");
+            if (isMobile && header) {
+                header.classList.remove("flipkart-compact");
+                header.classList.add("flipkart-intro");
 
-        setTimeout(() => {
-            header.classList.remove("flipkart-intro");
-            header.classList.add("flipkart-compact");
-        }, 1800);
-    }
-});
+                setTimeout(() => {
+                    header.classList.remove("flipkart-intro");
+                    header.classList.add("flipkart-compact");
+                }, 1800);
+            }
+        });
     </script>
 
     <script>
-        // Scroll-spy: highlight the nav item for the section currently in view
         (function () {
             const links = Array.from(document.querySelectorAll('#navbar .nav-link'));
             const sections = links
@@ -1372,7 +1363,6 @@
             window.addEventListener('load', update);
         })();
 
-        // Reveal cards as they scroll into view
         (function () {
             const items = document.querySelectorAll('.product-card, .feature-box, .stat-card');
             if (!('IntersectionObserver' in window)) return;
@@ -1383,23 +1373,19 @@
                     const el = entry.target;
                     el.classList.add('in');
                     io.unobserve(el);
-                    // drop helper classes afterwards so card hover effects work normally
                     setTimeout(() => el.classList.remove('reveal', 'in'), 700);
                 });
             }, { threshold: 0.12 });
             items.forEach(el => io.observe(el));
         })();
 
-        // Esc closes the chat / question list
         document.addEventListener('keydown', (e) => {
             if (e.key !== 'Escape') return;
             if (popupOpen) closeQuestionsPopup();
             else if (chatOpen) toggleAIChat();
         });
 
-        // Lazy-load product images
         document.querySelectorAll('.product-img img').forEach(img => img.setAttribute('loading', 'lazy'));
     </script>
 </body>
 </html>
-
