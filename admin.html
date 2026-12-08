@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chipso Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="manifest" href="admin-manifest.json">
+<meta name="theme-color" content="#0f172a">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ea580c;--dark:#0f172a;--line:rgba(249,115,22,.25);--soft:#fff7ed}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Outfit',sans-serif;background:#f8fafc;color:#1f2937}
+[hidden]{display:none!important}
+.top{background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:3px solid var(--orange);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.top b{font-family:'Fredoka',sans-serif;font-size:1.4rem}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);padding:10px 20px;border-radius:30px}
+.btn.g{background:#16a34a}.btn.r{background:#dc2626}.btn.o{background:#fff;color:var(--orange);border:2px solid var(--orange)}.btn.s{padding:7px 14px;font-size:.82rem}.btn.dk{background:#334155}
+a.btn{text-decoration:none;display:inline-block}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tab{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:30px;padding:9px 18px;font-weight:800;cursor:pointer;font:inherit;font-weight:800}
+.tab.on{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:transparent}
+.tab i{font-style:normal;background:#dc2626;color:#fff;border-radius:20px;padding:1px 8px;margin-left:6px;font-size:.75rem}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.card h3{margin:0 0 6px}
+.meta{font-size:.9rem;color:#334155;margin:2px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:.75rem;font-weight:800}
+.b-pending{background:#fef3c7;color:#92400e}.b-approved{background:#dcfce7;color:#166534}.b-rejected{background:#fee2e2;color:#991b1b}
+.b-new{background:#dbeafe;color:#1e40af}.b-confirmed{background:#fef3c7;color:#92400e}.b-delivered{background:#dcfce7;color:#166534}.b-cancelled{background:#fee2e2;color:#991b1b}
+.late{color:#b91c1c;font-weight:800}
+.login{max-width:420px;margin:12vh auto;text-align:center;background:#fff;border:2px solid var(--line);border-radius:22px;padding:30px}
+.err{color:#b91c1c;font-weight:700;min-height:1.3em}
+.empty{text-align:center;color:#64748b;padding:30px}
+input.search{width:100%;padding:11px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<div class="login" id="loginBox">
+  <h2 style="font-family:'Fredoka',sans-serif">Chipso Admin</h2>
+  <p>Sign in with the owner Google account.</p>
+  <button class="btn" id="loginBtn" type="button">Sign in with Google</button>
+  <p class="err" id="loginErr" role="alert"></p>
+</div>
+
+<div id="panel" hidden>
+  <div class="top">
+    <b>Chipso Admin</b>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span id="who" style="font-size:.8rem;opacity:.8"></span>
+      <button class="btn s o" id="installBtn" type="button" style="display:none">⬇ Install</button>
+      <button class="btn s dk" id="logoutBtn" type="button">Logout</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <input class="search" id="search" placeholder="Search shop, owner, phone…">
+    <div id="list"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, collection, doc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+/* ====== SETTINGS ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyAh10EubxsLMReDKIMDE-tBTmZVQUFlfaM",
+  authDomain: "chipso-foods.firebaseapp.com",
+  projectId: "chipso-foods",
+  storageBucket: "chipso-foods.firebasestorage.app",
+  messagingSenderId: "857491576073",
+  appId: "1:857491576073:web:b35588a84db1d011936fd8",
+  measurementId: "G-HEMT0BJ3TK"
+};
+const ADMIN_EMAIL = "shahid321bila@gmail.com";   // MUST match the email in firestore.rules
+const REVIEW_HOURS = 24;
+/* ====================== */
+
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+let shops = [], orders = [], tab = "pending", unsubs = [];
+
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+function btn(label, cls, fn) { const b = el("button", label, "btn s " + cls); b.type = "button"; b.onclick = fn; return b; }
+const waLink = (phone, text) => `https://wa.me/91${phone}?text=${encodeURIComponent(text)}`;
+function linkBtn(label, href, cls) { const a = el("a", label, "btn s " + cls); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
+
+$("loginBtn").onclick = async () => {
+  $("loginErr").textContent = "";
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { $("loginErr").textContent = e.code === "auth/unauthorized-domain" ? "Add this domain in Firebase → Authentication → Authorized domains." : (e.message || "Sign-in failed"); }
+};
+$("logoutBtn").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, user => {
+  unsubs.forEach(u => u()); unsubs = [];
+  if (user && user.email === ADMIN_EMAIL) {
+    $("loginBox").hidden = true; $("panel").hidden = false; $("who").textContent = user.email;
+    unsubs.push(onSnapshot(collection(db, "shops"), s => { shops = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, e => alert("Shops: " + e.message)));
+    unsubs.push(onSnapshot(collection(db, "orders"), s => { orders = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, e => alert("Orders: " + e.message)));
+  } else {
+    $("panel").hidden = true; $("loginBox").hidden = false;
+    if (user) { $("loginErr").textContent = "This account is not the admin."; signOut(auth); }
+  }
+});
+
+const count = st => shops.filter(s => s.status === st).length;
+const TABS = [["pending", "Pending"], ["approved", "Approved shops"], ["rejected", "Rejected"], ["orders", "Orders"]];
+function renderTabs() {
+  const box = $("tabs"); box.replaceChildren();
+  TABS.forEach(([k, label]) => {
+    const b = el("button", label, "tab" + (tab === k ? " on" : "")); b.type = "button";
+    const n = k === "orders" ? orders.filter(o => o.status === "new").length : count(k);
+    if ((k === "pending" || k === "orders") && n) b.appendChild(el("i", String(n)));
+    b.onclick = () => { tab = k; render(); };
+    box.appendChild(b);
+  });
+  const alerts = count("pending") + orders.filter(o => o.status === "new").length;
+  document.title = (alerts ? `(${alerts}) ` : "") + "Chipso Admin";
+}
+
+const setShop = (id, status) => updateDoc(doc(db, "shops", id), { status, decidedAt: serverTimestamp(), decidedMs: Date.now() }).catch(e => alert(e.message));
+const setOrder = (id, status) => updateDoc(doc(db, "orders", id), { status, updatedMs: Date.now() }).catch(e => alert(e.message));
+
+function shopCard(s) {
+  const c = el("div", null, "card");
+  const h = el("h3", s.shopName || "(no name)"); h.append(" ", el("span", s.status, "badge b-" + s.status));
+  c.append(h, el("div", "Owner: " + s.ownerName, "meta"), el("div", "Phone: " + s.phone, "meta"), el("div", "Location: " + s.location, "meta"));
+  if (s.status === "pending") {
+    const left = (s.createdMs || 0) + REVIEW_HOURS * 3600000 - Date.now();
+    const t = left > 0 ? `Review within: ${Math.floor(left / 3600000)}h ${Math.floor(left % 3600000 / 60000)}m left` : "⚠ 24-hour window passed";
+    c.appendChild(el("div", t, "meta" + (left <= 0 ? " late" : "")));
+  }
+  const a = el("div", null, "acts");
+  if (s.status !== "approved") a.appendChild(btn("✔ Accept", "g", () => setShop(s.id, "approved")));
+  if (s.status !== "rejected") a.appendChild(btn(s.status === "approved" ? "⛔ Block" : "✖ Reject", "r", () => { if (confirm("Are you sure?")) setShop(s.id, "rejected"); }));
+  a.appendChild(linkBtn("📞 Call", "tel:+91" + s.phone, "dk"));
+  a.appendChild(linkBtn("💬 WhatsApp", waLink(s.phone, `Hi ${s.ownerName}, this is Chipso Foods regarding ${s.shopName}.`), "g"));
+  if (s.mapLink) a.appendChild(linkBtn("📍 GPS", s.mapLink, "o"));
+  a.appendChild(btn("🗑 Delete", "dk", () => { if (confirm("Delete this shop record?")) deleteDoc(doc(db, "shops", s.id)).catch(e => alert(e.message)); }));
+  c.appendChild(a);
+  return c;
+}
+
+function orderCard(o) {
+  const c = el("div", null, "card");
+  const h = el("h3", o.shopName || "Shop"); h.append(" ", el("span", o.status, "badge b-" + o.status));
+  c.append(h, el("div", new Date(o.createdMs || Date.now()).toLocaleString() + " · " + (o.totalPacks || 0) + " packs", "meta"));
+  (o.items || []).forEach(i => c.appendChild(el("div", `• ${i.name} × ${i.qty}`, "meta")));
+  if (o.note) c.appendChild(el("div", "Note: " + o.note, "meta"));
+  c.append(el("div", "Phone: " + o.phone, "meta"), el("div", "Deliver to: " + o.location, "meta"));
+  const a = el("div", null, "acts");
+  if (o.status === "new") a.appendChild(btn("✔ Confirm", "g", () => setOrder(o.id, "confirmed")));
+  if (o.status === "new" || o.status === "confirmed") a.appendChild(btn("🚚 Delivered", "g", () => setOrder(o.id, "delivered")));
+  if (o.status !== "cancelled" && o.status !== "delivered") a.appendChild(btn("✖ Cancel", "r", () => { if (confirm("Cancel this order?")) setOrder(o.id, "cancelled"); }));
+  a.appendChild(linkBtn("📞 Call", "tel:+91" + o.phone, "dk"));
+  a.appendChild(linkBtn("💬 WhatsApp", waLink(o.phone, `Hi, this is Chipso Foods. Your order status: ${o.status}.`), "g"));
+  if (o.mapLink) a.appendChild(linkBtn("📍 GPS", o.mapLink, "o"));
+  c.appendChild(a);
+  return c;
+}
+
+function render() {
+  renderTabs();
+  const q = $("search").value.trim().toLowerCase();
+  const match = x => !q || [x.shopName, x.ownerName, x.phone, x.location].join(" ").toLowerCase().includes(q);
+  const list = $("list"); list.replaceChildren();
+  let rows;
+  if (tab === "orders") rows = orders.filter(match).sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0)).map(orderCard);
+  else rows = shops.filter(s => s.status === tab && match(s)).sort((a, b) => (a.createdMs || 0) - (b.createdMs || 0)).map(shopCard);
+  if (!rows.length) list.appendChild(el("div", "Nothing here.", "empty"));
+  rows.forEach(r => list.appendChild(r));
+}
+$("search").oninput = render;
+setInterval(() => { if (!$("panel").hidden && tab === "pending") render(); }, 60000);
+
+let deferred;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("installBtn").style.display = "inline-block"; });
+$("installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("installBtn").style.display = "none"; };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

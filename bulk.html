@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chipso Foods | Shop & Bulk Orders</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ea580c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@300;400;600;800&family=Anek+Malayalam:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ea580c;--amber:#f59e0b;--dark:#0f172a;--slate:#1e293b;--bg:#fffdfa;--soft:#fff7ed;--line:rgba(249,115,22,.25);--cyan:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Outfit','Anek Malayalam',sans-serif;background:var(--bg);color:#1f2937;line-height:1.55;min-height:100vh}
+[hidden]{display:none!important}
+.topbar{background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:3px solid var(--orange);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.brand{font-family:'Fredoka',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;text-decoration:none}
+.brand small{color:#fbbf24;font-size:.8rem;letter-spacing:2px;margin-left:6px;font-family:'Outfit',sans-serif}
+.topbar a.back{color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:30px}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 25px rgba(245,158,11,.1);margin-bottom:18px}
+h1{font-size:1.7rem;margin:0 0 8px;color:var(--dark)}
+h2{font-size:1.3rem;margin:0 0 8px;color:var(--dark)}
+p{margin:6px 0 14px;color:#334155}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);padding:13px 26px;border-radius:40px;box-shadow:0 8px 20px rgba(234,88,12,.25);text-decoration:none}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.alt{background:#fff;color:var(--orange);border:2px solid var(--orange);box-shadow:none}
+.btn.wa{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.btn.small{padding:8px 16px;font-size:.85rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row .btn{flex:1 1 180px}
+label{display:block;font-weight:700;font-size:.88rem;margin:14px 0 5px}
+input,textarea{width:100%;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:3px solid #fbbf24;border-color:var(--orange)}
+.hint{font-size:.8rem;color:#64748b;margin-top:4px}
+.err{color:#b91c1c;font-weight:700;font-size:.88rem;min-height:1.2em;margin-top:10px}
+.ok{color:#15803d;font-weight:700}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:800}
+.b-pending{background:#fef3c7;color:#92400e}.b-approved{background:#dcfce7;color:#166534}.b-rejected{background:#fee2e2;color:#991b1b}
+.b-new{background:#dbeafe;color:#1e40af}.b-confirmed{background:#fef3c7;color:#92400e}.b-delivered{background:#dcfce7;color:#166534}.b-cancelled{background:#fee2e2;color:#991b1b}
+.timer{font-family:'Fredoka',sans-serif;font-size:2.4rem;color:var(--orange);text-align:center;margin:10px 0;letter-spacing:2px}
+.prod{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.prod:last-child{border-bottom:0}
+.prod b{display:block}.prod span{font-size:.8rem;color:#64748b}
+.qty{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:40px;padding:4px 8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--orange);background:#fff;color:var(--orange);font-weight:800;font-size:1.1rem;cursor:pointer}
+.qty input{width:56px;text-align:center;border:0;background:transparent;padding:4px;font-weight:800}
+.hist{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--soft)}
+.hist small{color:#64748b}
+.shopbox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.9rem}
+#installBtn{display:none}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="index.html">Chipso<small>BULK</small></a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn small alt" id="installBtn" type="button">⬇ Install App</button>
+    <a class="back" href="index.html">← Home</a>
+  </div>
+</div>
+
+<main>
+  <!-- LOADING -->
+  <section class="screen card" id="sLoading"><p>Loading…</p></section>
+
+  <!-- STEP 1: IS THIS FOR A SHOP? -->
+  <section class="screen card" id="sGate" hidden>
+    <h1>🏪 Bulk Order Portal</h1>
+    <p>This portal is for <b>shops, supermarkets and retailers</b> who want to stock Chipso snacks.</p>
+    <h2>Is this order for a shop?</h2>
+    <div class="row">
+      <button class="btn" id="gateYes" type="button">Yes, I own / run a shop</button>
+      <button class="btn alt" id="gateNo" type="button">No, it's for personal use</button>
+    </div>
+  </section>
+
+  <!-- NOT A SHOP -->
+  <section class="screen card" id="sNo" hidden>
+    <h1>Sorry, this section is only for shops 🙏</h1>
+    <p>Bulk orders are delivered directly to registered shops at wholesale arrangement, so we cannot accept personal or single-household orders here.</p>
+    <p>You can find Chipso snacks at your nearest shop, or contact us directly and we will tell you where to buy.</p>
+    <div class="row">
+      <a class="btn wa" id="waPersonal" target="_blank" rel="noopener">📲 Ask us on WhatsApp</a>
+      <a class="btn alt" href="index.html">← Back to Home</a>
+    </div>
+    <p style="margin-top:14px"><button class="btn small alt" id="noBack" type="button">I'm actually a shop owner</button></p>
+  </section>
+
+  <!-- SHOP REGISTRATION FORM -->
+  <section class="screen card" id="sForm" hidden>
+    <h1>Register your shop</h1>
+    <p>Fill in your shop details. We will check and approve within <b>24 hours</b>. Only approved shops can place bulk orders.</p>
+    <form id="shopForm" novalidate>
+      <label for="fShop">Shop name *</label>
+      <input id="fShop" maxlength="80" autocomplete="organization" required>
+      <label for="fOwner">Owner / contact person *</label>
+      <input id="fOwner" maxlength="60" autocomplete="name" required>
+      <label for="fPhone">Phone number (WhatsApp preferred) *</label>
+      <input id="fPhone" type="tel" inputmode="numeric" maxlength="14" placeholder="10-digit mobile number" autocomplete="tel" required>
+      <label for="fLoc">Shop location / full address *</label>
+      <textarea id="fLoc" rows="3" maxlength="300" placeholder="Shop address, town, landmark, PIN code" required></textarea>
+      <div style="margin-top:8px"><button class="btn small alt" id="gpsBtn" type="button">📍 Add my current GPS location</button> <span class="hint" id="gpsNote"></span></div>
+      <p class="err" id="formErr" role="alert"></p>
+      <div class="row">
+        <button class="btn" id="submitShop" type="submit">Send for approval</button>
+        <button class="btn alt" id="formBack" type="button">Back</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- PENDING -->
+  <section class="screen card" id="sPending" hidden>
+    <span class="badge b-pending">⏳ Waiting for approval</span>
+    <h1 style="margin-top:10px">Your request is submitted</h1>
+    <p>We will check your shop details and approve within 24 hours. This page updates automatically when approved.</p>
+    <div class="timer" id="countdown">--:--:--</div>
+    <p class="hint" style="text-align:center" id="countdownNote">Time left in our 24-hour review window</p>
+    <div class="shopbox" id="pendingShop"></div>
+    <p style="margin-top:14px"><a class="btn wa small" id="waPending" target="_blank" rel="noopener">📲 Message us on WhatsApp</a></p>
+  </section>
+
+  <!-- REJECTED -->
+  <section class="screen card" id="sRejected" hidden>
+    <span class="badge b-rejected">Not approved</span>
+    <h1 style="margin-top:10px">We could not approve this request</h1>
+    <p>Please contact us on WhatsApp to confirm your shop details, or register again with correct details.</p>
+    <div class="row">
+      <a class="btn wa" id="waRejected" target="_blank" rel="noopener">📲 Contact us</a>
+      <button class="btn alt" id="reRegister" type="button">Register again</button>
+    </div>
+  </section>
+
+  <!-- APPROVED: ORDER PAGE -->
+  <section class="screen" id="sOrder" hidden>
+    <div class="card">
+      <span class="badge b-approved">✅ Approved shop</span>
+      <h1 style="margin-top:10px" id="orderShopName"></h1>
+      <div class="shopbox" id="orderShopInfo"></div>
+    </div>
+
+    <div class="card">
+      <h2>Stock finished? Place a reorder</h2>
+      <p>Choose how many packs (150g) you need. We will confirm and deliver to your shop.</p>
+      <div id="prodList"></div>
+      <label for="oNote">Note (optional)</label>
+      <textarea id="oNote" rows="2" maxlength="300" placeholder="Preferred delivery day, special request…"></textarea>
+      <p class="hint" id="totalLine"></p>
+      <p class="err" id="orderErr" role="alert"></p>
+      <button class="btn" id="sendOrder" type="button">📦 Send order to Chipso</button>
+      <p class="ok" id="orderOk" style="margin-top:12px" hidden></p>
+      <p><a class="btn wa small" id="waOrder" target="_blank" rel="noopener" hidden>📲 Also notify on WhatsApp</a></p>
+    </div>
+
+    <div class="card">
+      <h2>My orders</h2>
+      <div id="myOrders"><p class="hint">No orders yet.</p></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, deleteDoc, addDoc, collection, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+/* ====== SETTINGS ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyAh10EubxsLMReDKIMDE-tBTmZVQUFlfaM",
+  authDomain: "chipso-foods.firebaseapp.com",
+  projectId: "chipso-foods",
+  storageBucket: "chipso-foods.firebasestorage.app",
+  messagingSenderId: "857491576073",
+  appId: "1:857491576073:web:b35588a84db1d011936fd8",
+  measurementId: "G-HEMT0BJ3TK"
+};
+const OWNER_WHATSAPP = "919744390615";   // country code + number, no +
+const MIN_TOTAL_PACKS = 10;              // minimum packs per bulk order (change as you like)
+const REVIEW_HOURS = 24;
+const PRODUCTS = [
+  { id: "joystick", name: "Joystick" },
+  { id: "palak", name: "Palak" },
+  { id: "murukku", name: "Murukku" },
+  { id: "kanthari", name: "Kanthari Murukku" },
+  { id: "butter", name: "Butter Murukku" },
+  { id: "bites", name: "Bites" },
+  { id: "bingo", name: "Bingo" }
+];
+/* ====================== */
+
+const $ = id => document.getElementById(id);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let uid = null, shop = null, gps = "", timer = null, unsubShop = null, unsubOrders = null, wantForm = false, wantNo = false;
+
+const wa = text => `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(text)}`;
+$("waPersonal").href = wa("Hi Chipso Foods, I want to know where to buy your snacks.");
+$("waPending").href = wa("Hi Chipso Foods, I registered my shop for bulk orders. Please approve.");
+$("waRejected").href = wa("Hi Chipso Foods, my shop registration was not approved. Please help.");
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.hidden = true);
+  $(id).hidden = false;
+  window.scrollTo(0, 0);
+}
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+
+/* ---------- gate ---------- */
+$("gateYes").onclick = () => { wantForm = true; wantNo = false; show("sForm"); };
+$("gateNo").onclick = () => { wantNo = true; wantForm = false; show("sNo"); };
+$("noBack").onclick = () => { wantNo = false; show("sGate"); };
+$("formBack").onclick = () => { wantForm = false; show("sGate"); };
+
+/* ---------- GPS ---------- */
+$("gpsBtn").onclick = () => {
+  if (!navigator.geolocation) { $("gpsNote").textContent = "GPS not supported."; return; }
+  $("gpsNote").textContent = "Getting location…";
+  navigator.geolocation.getCurrentPosition(
+    p => { gps = `https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`; $("gpsNote").textContent = "✔ GPS location added"; },
+    () => { $("gpsNote").textContent = "Could not get GPS. Please type the address."; },
+    { enableHighAccuracy: true, timeout: 12000 }
+  );
+};
+
+/* ---------- registration ---------- */
+$("shopForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("formErr"); err.textContent = "";
+  const shopName = $("fShop").value.trim(), ownerName = $("fOwner").value.trim();
+  let phone = $("fPhone").value.replace(/[\s-]/g, "").replace(/^(\+91|91|0)(?=\d{10}$)/, "");
+  const location = $("fLoc").value.trim();
+  if (shopName.length < 2) return err.textContent = "Please enter the shop name.";
+  if (ownerName.length < 2) return err.textContent = "Please enter the owner name.";
+  if (!/^[6-9]\d{9}$/.test(phone)) return err.textContent = "Enter a valid 10-digit mobile number.";
+  if (location.length < 8) return err.textContent = "Please enter the full shop address.";
+  if (!uid) return err.textContent = "Connecting… try again in a moment.";
+  const btn = $("submitShop"); btn.disabled = true;
+  try {
+    await setDoc(doc(db, "shops", uid), {
+      shopName, ownerName, phone, location, mapLink: gps,
+      status: "pending", createdAt: serverTimestamp(), createdMs: Date.now()
+    });
+  } catch (x) {
+    err.textContent = x.code === "permission-denied" ? "Permission denied. Publish the Firestore rules." : "Could not submit. Check internet and try again.";
+  } finally { btn.disabled = false; }
+});
+
+$("reRegister").onclick = async () => {
+  try { await deleteDoc(doc(db, "shops", uid)); wantForm = true; show("sForm"); } catch (x) { alert("Could not reset. Please contact us on WhatsApp."); }
+};
+
+/* ---------- routing by shop status ---------- */
+function route() {
+  clearInterval(timer);
+  if (!shop) {
+    if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+    return show(wantForm ? "sForm" : wantNo ? "sNo" : "sGate");
+  }
+  if (shop.status === "approved") { show("sOrder"); setupOrder(); }
+  else if (shop.status === "rejected") show("sRejected");
+  else { show("sPending"); setupPending(); }
+}
+
+function infoBox(box, s) {
+  box.replaceChildren();
+  [["Shop", s.shopName], ["Owner", s.ownerName], ["Phone", s.phone], ["Location", s.location]].forEach(([k, v]) => {
+    const p = el("div"); const b = el("b", k + ": "); p.append(b, document.createTextNode(v || "")); box.appendChild(p);
+  });
+}
+
+function setupPending() {
+  infoBox($("pendingShop"), shop);
+  const end = (shop.createdMs || Date.now()) + REVIEW_HOURS * 3600 * 1000;
+  const tick = () => {
+    const left = end - Date.now();
+    if (left <= 0) {
+      $("countdown").textContent = "00:00:00";
+      $("countdownNote").textContent = "Review is taking longer than usual. Please message us on WhatsApp.";
+      clearInterval(timer); return;
+    }
+    const h = String(Math.floor(left / 3600000)).padStart(2, "0");
+    const m = String(Math.floor(left % 3600000 / 60000)).padStart(2, "0");
+    const s = String(Math.floor(left % 60000 / 1000)).padStart(2, "0");
+    $("countdown").textContent = `${h}:${m}:${s}`;
+  };
+  tick(); timer = setInterval(tick, 1000);
+}
+
+/* ---------- order page ---------- */
+const qtyState = {};
+function buildProducts() {
+  const list = $("prodList"); if (list.childElementCount) return;
+  PRODUCTS.forEach(p => {
+    qtyState[p.id] = 0;
+    const row = el("div", null, "prod");
+    const info = el("div"); info.append(el("b", p.name), el("span", "150g pack"));
+    const q = el("div", null, "qty");
+    const minus = el("button", "−"); minus.type = "button";
+    const inp = el("input"); inp.type = "number"; inp.min = 0; inp.max = 9999; inp.value = 0; inp.inputMode = "numeric";
+    const plus = el("button", "+"); plus.type = "button";
+    const set = v => { v = Math.max(0, Math.min(9999, parseInt(v, 10) || 0)); qtyState[p.id] = v; inp.value = v; updateTotal(); };
+    minus.onclick = () => set(qtyState[p.id] - 10 >= 0 && qtyState[p.id] >= 10 ? qtyState[p.id] - 10 : 0);
+    plus.onclick = () => set(qtyState[p.id] + 10);
+    inp.oninput = () => set(inp.value);
+    q.append(minus, inp, plus); row.append(info, q); list.appendChild(row);
+  });
+}
+const total = () => Object.values(qtyState).reduce((a, b) => a + b, 0);
+function updateTotal() {
+  $("totalLine").textContent = `Total: ${total()} packs (minimum ${MIN_TOTAL_PACKS}). Buttons change quantity in steps of 10; you can also type any number.`;
+}
+
+function setupOrder() {
+  $("orderShopName").textContent = shop.shopName;
+  infoBox($("orderShopInfo"), shop);
+  buildProducts(); updateTotal();
+  if (!unsubOrders) {
+    unsubOrders = onSnapshot(query(collection(db, "orders"), where("shopId", "==", uid)), snap => {
+      const box = $("myOrders"); box.replaceChildren();
+      const rows = snap.docs.map(d => d.data()).sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0));
+      if (!rows.length) { box.appendChild(el("p", "No orders yet.", "hint")); return; }
+      rows.forEach(o => {
+        const h = el("div", null, "hist");
+        const top = el("div"); top.append(el("span", (o.status || "new").toUpperCase(), "badge b-" + (o.status || "new")), document.createTextNode(" "), el("small", new Date(o.createdMs || Date.now()).toLocaleString()));
+        h.append(top, el("div", (o.items || []).map(i => `${i.name} × ${i.qty}`).join(", ")));
+        if (o.note) h.appendChild(el("small", "Note: " + o.note));
+        box.appendChild(h);
+      });
+    }, () => {});
+  }
+}
+
+$("sendOrder").onclick = async () => {
+  const err = $("orderErr"); err.textContent = ""; $("orderOk").hidden = true; $("waOrder").hidden = true;
+  const items = PRODUCTS.filter(p => qtyState[p.id] > 0).map(p => ({ name: p.name, qty: qtyState[p.id] }));
+  const totalPacks = total();
+  if (!items.length) return err.textContent = "Please choose at least one product.";
+  if (totalPacks < MIN_TOTAL_PACKS) return err.textContent = `Minimum order is ${MIN_TOTAL_PACKS} packs.`;
+  const note = $("oNote").value.trim();
+  const btn = $("sendOrder"); btn.disabled = true;
+  try {
+    await addDoc(collection(db, "orders"), {
+      shopId: uid, shopName: shop.shopName, ownerName: shop.ownerName, phone: shop.phone, location: shop.location, mapLink: shop.mapLink || "",
+      items, totalPacks, note, status: "new", createdAt: serverTimestamp(), createdMs: Date.now()
+    });
+    $("orderOk").textContent = "✅ Order sent! We will confirm shortly.";
+    $("orderOk").hidden = false;
+    const msg = `New order from ${shop.shopName} (${shop.phone})\n` + items.map(i => `• ${i.name} × ${i.qty}`).join("\n") + (note ? `\nNote: ${note}` : "");
+    $("waOrder").href = wa(msg); $("waOrder").hidden = false;
+    PRODUCTS.forEach(p => qtyState[p.id] = 0);
+    document.querySelectorAll("#prodList input").forEach(i => i.value = 0);
+    $("oNote").value = ""; updateTotal();
+  } catch (x) {
+    err.textContent = x.code === "permission-denied" ? "Your shop is not approved yet or rules are not published." : "Could not send order. Try again.";
+  } finally { btn.disabled = false; }
+};
+
+/* ---------- auth + live shop doc ---------- */
+onAuthStateChanged(auth, user => {
+  if (!user) { signInAnonymously(auth).catch(() => { show("sGate"); }); return; }
+  uid = user.uid;
+  if (unsubShop) unsubShop();
+  unsubShop = onSnapshot(doc(db, "shops", uid), snap => {
+    shop = snap.exists() ? snap.data() : null;
+    route();
+  }, () => show("sGate"));
+});
+
+/* ---------- install (APK-like) ---------- */
+let deferred;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("installBtn").style.display = "inline-flex"; });
+$("installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("installBtn").style.display = "none"; };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
