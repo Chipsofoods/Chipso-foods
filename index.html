@@ -9,6 +9,8 @@
     <meta name="description" content="Explore authentic and fresh Kerala snacks from Chipso Foods. Banana chips, murukku, tapioca chips, mixtures, and traditional delicacies crafted in Kottayam.">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ea580c">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1007,7 @@
         <nav id="navbar">
             <a href="#home" class="nav-link active-jelly">🏠 Home</a>
             <a href="#products" class="nav-link">🍿 Snacks</a>
+            <a href="#bulk" class="nav-link">🏪 Shops</a>
             <a href="#contact" class="nav-link">📞 Contact</a>
         </nav>
 
@@ -1150,6 +1153,12 @@
             </div>
         </section>
 
+        <section id="bulk" class="hero-section" style="background:linear-gradient(180deg,#fff7ed 0%,#ffedd5 100%);">
+            <h2>🏪 Shop Owners &amp; Wholesale Orders</h2>
+            <p>Running a shop or supermarket? Register your shop, get approved, and reorder Chipso snacks in bulk whenever your stock runs low.</p>
+            <a href="bulk.html" class="hero-btn">Bulk Order Portal →</a>
+        </section>
+
         <section id="about" class="about-section">
             <div class="about-inner">
                 <div class="about-text">
@@ -1212,6 +1221,7 @@
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 
         window.addEventListener('load', () => {
             setTimeout(() => {
