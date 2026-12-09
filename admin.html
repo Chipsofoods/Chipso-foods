@@ -106,7 +106,7 @@ onAuthStateChanged(auth, user => {
     unsubs.push(onSnapshot(collection(db, "orders"), s => { orders = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, e => alert("Orders: " + e.message)));
   } else {
     $("panel").hidden = true; $("loginBox").hidden = false;
-    if (user) { $("loginErr").textContent = "This account is not the admin."; signOut(auth); }
+    if (user) { $("loginErr").textContent = "Signed in as " + user.email + " — this is not the admin email (" + ADMIN_EMAIL + ")."; signOut(auth); }
   }
 });
 
