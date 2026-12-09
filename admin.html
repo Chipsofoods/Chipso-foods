@@ -82,7 +82,7 @@ const ADMIN_EMAIL = "shahid321bila@gmail.com";   // MUST match the email in fire
 const REVIEW_HOURS = 24;
 /* ====================== */
 
-const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const app = initializeApp(firebaseConfig, "chipso-admin"), auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
 let shops = [], orders = [], tab = "pending", unsubs = [];
 
@@ -106,7 +106,7 @@ onAuthStateChanged(auth, user => {
     unsubs.push(onSnapshot(collection(db, "orders"), s => { orders = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, e => alert("Orders: " + e.message)));
   } else {
     $("panel").hidden = true; $("loginBox").hidden = false;
-    if (user) { $("loginErr").textContent = "Signed in as " + user.email + " — this is not the admin email (" + ADMIN_EMAIL + ")."; signOut(auth); }
+    if (user && !user.isAnonymous) { $("loginErr").textContent = "Signed in as " + user.email + " — this is not the admin email (" + ADMIN_EMAIL + ")."; signOut(auth); }
   }
 });
 
