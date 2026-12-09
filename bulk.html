@@ -199,8 +199,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--orange);background:#f
         <textarea class="note" id="oNote" rows="2" maxlength="300" placeholder="Note: preferred delivery day, special request…"></textarea>
         <p class="err" id="orderErr" role="alert"></p>
       </div>
-      <div class="cart"><div class="tl"><span id="cartTotal">0 packs</span><small id="cartSub">Choose products above</small></div><button class="btn" id="sendOrder" type="button">Send order ➤</button></div>
     </div>
+
+    <div class="cart" id="cartBar" hidden><div class="tl"><span id="cartTotal">0 packs</span><small id="cartSub">Choose products above</small></div><button class="btn" id="sendOrder" type="button">Send order ➤</button></div>
 
     <div class="tabpane" id="paneHist" hidden>
       <div class="sect"><h2>My orders</h2><div class="sub">Live status of your orders</div><div id="myOrders"><p class="hint">No orders yet.</p></div></div>
@@ -361,7 +362,9 @@ function buildProducts() {
   PRODUCTS.forEach(p => {
     qty[p.id] = 0;
     const c = el("div", null, "pc"), im = el("div", null, "im");
-    const img = document.createElement("img"); img.src = p.img; img.alt = p.name; img.loading = "lazy"; img.onerror = () => { img.remove(); im.textContent = "🍿"; }; im.appendChild(img);
+    const img = document.createElement("img"); img.src = p.img; img.alt = p.name; img.loading = "lazy"; const base = p.img.replace(/\.[^.]+$/, ""), exts = ["jpg", "jpeg", "webp", "PNG", "JPG"]; let ei = 0;
+    img.onerror = () => { if (ei < exts.length) img.src = base + "." + exts[ei++]; else { img.remove(); im.textContent = "🍿"; } };
+    im.appendChild(img);
     const bd = el("div", null, "bd"); bd.append(el("b", p.name), el("small", "150g pack"));
     const q = el("div", null, "qty"), m = el("button", "−"), i = el("input"), a = el("button", "+");
     m.type = a.type = "button"; i.type = "number"; i.min = 0; i.max = 9999; i.value = 0; i.inputMode = "numeric";
@@ -416,6 +419,7 @@ function gotoTab(t) {
   curTab = t;
   document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   ["Chat", "Order", "Hist", "Shop"].forEach(x => $("pane" + x).hidden = x !== t);
+  $("cartBar").hidden = t !== "Order";
   if (chat) chat.setActive(t === "Chat");
   if (t === "Chat") { unreadN = 0; $("chatBadge").hidden = true; }
 }
