@@ -10,11 +10,12 @@ const CSS = `
 .cx-av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);flex:0 0 auto}
 .cx-ht{flex:1;min-width:0}.cx-ht b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cx-ht small{opacity:.75;font-size:.76rem}
 .cx-actions{display:flex;gap:6px}
-.cx-msgs{flex:1;min-height:0;overflow-y:auto;padding:14px 12px 8px;background-color:#fdf6ee;background-image:radial-gradient(rgba(234,88,12,.07) 1.2px,transparent 1.2px);background-size:18px 18px;scroll-behavior:smooth}
+.cx-msgs{flex:1;min-height:0;overflow-y:auto;padding:14px 12px 8px;background-color:#fdf6ee;background-image:radial-gradient(rgba(234,88,12,.07) 1.2px,transparent 1.2px);background-size:18px 18px;scroll-behavior:smooth;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cx button,.cx textarea{touch-action:manipulation}
 .cx-empty{text-align:center;color:#94a3b8;margin:40px 20px;font-size:.9rem}
 .cx-day{text-align:center;margin:12px 0}.cx-day span{background:rgba(15,23,42,.08);color:#475569;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:20px}
 .cx-row{display:flex;margin:3px 0}.cx-row.mine{justify-content:flex-end}
-.cx-b{max-width:min(82%,420px);padding:7px 10px 5px;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.12);position:relative;word-wrap:break-word;overflow-wrap:anywhere}
+.cx-b{max-width:min(86%,420px);padding:7px 10px 5px;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.12);position:relative;word-wrap:break-word;overflow-wrap:anywhere}
 .theirs .cx-b{background:#fff;border-top-left-radius:4px}
 .mine .cx-b{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;border-top-right-radius:4px}
 .cx-t{white-space:pre-wrap;font-size:.93rem;line-height:1.4}
@@ -37,11 +38,11 @@ const CSS = `
 .cx-oacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .cx-oacts button{border:0;border-radius:14px;padding:5px 11px;font-weight:800;font-size:.75rem;cursor:pointer;background:#fff;color:#ea580c}
 .cx-quick{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:#fff7ed;border-top:1px solid rgba(249,115,22,.2)}
-.cx-quick button{flex:0 0 auto;border:1px solid rgba(249,115,22,.4);background:#fff;color:#c2410c;border-radius:16px;padding:5px 12px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.cx-quick button{flex:0 0 auto;border:1px solid rgba(249,115,22,.4);background:#fff;color:#c2410c;border-radius:18px;padding:8px 14px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .cx-bar{display:flex;align-items:flex-end;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid rgba(249,115,22,.2)}
-.cx-bar textarea{flex:1;resize:none;border:1.5px solid #e2e8f0;border-radius:22px;padding:10px 14px;font:inherit;font-size:.93rem;max-height:120px;outline:none;background:#f8fafc}
+.cx-bar textarea{flex:1;resize:none;border:1.5px solid #e2e8f0;border-radius:22px;padding:11px 14px;font:inherit;font-size:16px;max-height:120px;outline:none;background:#f8fafc}
 .cx-bar textarea:focus{border-color:#ea580c;background:#fff}
-.cx-ic{width:40px;height:40px;border-radius:50%;border:0;background:transparent;font-size:1.3rem;cursor:pointer;flex:0 0 auto}
+.cx-ic{width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:1.3rem;cursor:pointer;flex:0 0 auto}
 .cx-ic:hover{background:#fff7ed}
 .cx-go{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:1.15rem;background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 4px 12px rgba(234,88,12,.35);flex:0 0 auto}
 .cx-rec{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid rgba(249,115,22,.2)}
@@ -53,7 +54,7 @@ const CSS = `
 .cx-emoji{position:absolute;left:8px;right:8px;bottom:64px;background:#fff;border:1px solid rgba(249,115,22,.3);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:2px;max-height:200px;overflow:auto;z-index:5}
 .cx-emoji button{border:0;background:none;font-size:1.4rem;cursor:pointer;border-radius:8px;padding:4px}.cx-emoji button:hover{background:#fff7ed}
 .cx-menu{position:absolute;left:50px;bottom:64px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.2);border:1px solid rgba(249,115,22,.3);padding:6px;z-index:6;display:flex;flex-direction:column}
-.cx-menu button{border:0;background:none;text-align:left;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;border-radius:10px}.cx-menu button:hover{background:#fff7ed}
+.cx-menu button{border:0;background:none;text-align:left;padding:14px 18px;font:inherit;font-weight:700;cursor:pointer;border-radius:10px}.cx-menu button:hover{background:#fff7ed}
 .cx-sheet,.cx-prev{position:absolute;inset:0;background:rgba(15,23,42,.55);z-index:10;display:flex;align-items:flex-end;justify-content:center}
 .cx-prev{align-items:center;background:rgba(15,23,42,.9);flex-direction:column;gap:12px;padding:16px}
 .cx-prev img{max-width:100%;max-height:60%;border-radius:14px}
@@ -63,7 +64,7 @@ const CSS = `
 .cx-card h3{margin:0 0 10px}
 .cx-p{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(249,115,22,.3)}
 .cx-q{display:flex;align-items:center;gap:6px;background:#fff7ed;border:1px solid rgba(249,115,22,.3);border-radius:30px;padding:3px 6px}
-.cx-q button{width:30px;height:30px;border-radius:50%;border:1px solid #ea580c;background:#fff;color:#ea580c;font-weight:800;cursor:pointer}
+.cx-q button{width:38px;height:38px;border-radius:50%;border:1px solid #ea580c;background:#fff;color:#ea580c;font-weight:800;cursor:pointer}
 .cx-q input{width:54px;text-align:center;border:0;background:transparent;font-weight:800;font:inherit}
 .cx-btn{border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);padding:11px 22px;border-radius:30px}
 .cx-btn.alt{background:#fff;color:#ea580c;border:2px solid #ea580c}
@@ -144,7 +145,7 @@ export function mountChat(root, o) {
   const emojiEl = $(".cx-emoji"), menuEl = $(".cx-menu"), recEl = $(".cx-rec"), barEl = $(".cx-bar"), quickEl = $(".cx-quick");
   if (role === "admin") menuEl.querySelector('[data-a="order"]').remove();
 
-  const api = { actions: $(".cx-actions"), destroy, setActive };
+  const api = { actions: $(".cx-actions"), destroy, setActive, post: f => post(f) };
   if (o.header) {
     const h = $(".cx-head"); h.hidden = false;
     $(".cx-av").textContent = (o.header.title || "?").trim().charAt(0).toUpperCase();
