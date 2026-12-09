@@ -2,64 +2,152 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Chipso Admin</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="admin-manifest.json">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0b132b">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--orange:#ea580c;--dark:#0f172a;--line:rgba(249,115,22,.25);--soft:#fff7ed}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Outfit',sans-serif;background:#f8fafc;color:#1f2937}
+:root{--orange:#ea580c;--amber:#f59e0b;--navy:#0b132b;--navy2:#1c2541;--line:rgba(15,23,42,.08);--bg:#f4f6fb;--txt:#0f172a;--mut:#64748b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--txt)}
 [hidden]{display:none!important}
-.top{background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:3px solid var(--orange);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
-.top b{font-family:'Fredoka',sans-serif;font-size:1.4rem}
-.btn{border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);padding:10px 20px;border-radius:30px}
-.btn.g{background:#16a34a}.btn.r{background:#dc2626}.btn.o{background:#fff;color:var(--orange);border:2px solid var(--orange)}.btn.s{padding:7px 14px;font-size:.82rem}.btn.dk{background:#334155}
-a.btn{text-decoration:none;display:inline-block}
-.wrap{max-width:900px;margin:0 auto;padding:18px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
-.tab{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:30px;padding:9px 18px;font-weight:800;cursor:pointer;font:inherit;font-weight:800}
-.tab.on{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:transparent}
-.tab i{font-style:normal;background:#dc2626;color:#fff;border-radius:20px;padding:1px 8px;margin-left:6px;font-size:.75rem}
-.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
-.card h3{margin:0 0 6px}
-.meta{font-size:.9rem;color:#334155;margin:2px 0}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:.75rem;font-weight:800}
+button{font:inherit}
+.btn{border:0;cursor:pointer;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);padding:10px 20px;border-radius:30px;box-shadow:0 6px 16px rgba(234,88,12,.25);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.s{padding:7px 14px;font-size:.8rem;box-shadow:none}
+.btn.g{background:linear-gradient(135deg,#22c55e,#16a34a)}.btn.r{background:linear-gradient(135deg,#ef4444,#dc2626)}.btn.d{background:#334155}.btn.o{background:#fff;color:var(--orange);border:2px solid var(--orange);box-shadow:none}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,#1c2541,#0b132b 60%);padding:20px}
+.login .box{width:100%;max-width:400px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);border-radius:26px;padding:36px 28px;text-align:center;color:#fff;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.login h1{font-family:'Fredoka',sans-serif;margin:0 0 4px;font-size:2.2rem;background:linear-gradient(90deg,#fbbf24,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.login p{color:#cbd5e1;margin:0 0 22px}
+.err{color:#fca5a5;font-weight:700;min-height:1.3em;margin-top:14px;font-size:.88rem}
+
+/* layout */
+#app{display:grid;grid-template-columns:250px 1fr;height:100vh}
+.rail{background:linear-gradient(180deg,#0b132b,#1c2541);color:#fff;display:flex;flex-direction:column;padding:18px 14px;gap:6px}
+.logo{font-family:'Fredoka',sans-serif;font-size:1.7rem;padding:4px 10px 16px;display:flex;align-items:baseline;gap:8px}
+.logo small{font-family:'Outfit';font-size:.7rem;letter-spacing:3px;color:#fbbf24}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:0;background:transparent;color:#cbd5e1;cursor:pointer;font-weight:700;text-align:left;width:100%}
+.nav:hover{background:rgba(255,255,255,.07)}
+.nav.on{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;box-shadow:0 8px 20px rgba(234,88,12,.35)}
+.nav .ic{font-size:1.2rem;width:26px;text-align:center}
+.nav .bd{margin-left:auto;background:#ef4444;color:#fff;border-radius:20px;font-size:.72rem;padding:2px 8px}
+.rail .sp{flex:1}
+.who{font-size:.76rem;color:#94a3b8;padding:6px 10px;overflow:hidden;text-overflow:ellipsis}
+.stage{display:flex;flex-direction:column;min-width:0;height:100vh}
+.top{display:flex;align-items:center;gap:12px;padding:14px 22px;background:#fff;border-bottom:1px solid var(--line)}
+.top h2{margin:0;font-size:1.25rem;flex:0 0 auto}
+.top input{flex:1;max-width:380px;margin-left:auto;padding:10px 16px;border:1.5px solid #e2e8f0;border-radius:24px;font:inherit;background:#f8fafc;outline:none}
+.top input:focus{border-color:var(--orange);background:#fff}
+.view{flex:1;min-height:0;overflow-y:auto;padding:20px 22px 40px}
+.view.chats{padding:0;overflow:hidden}
+
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(15,23,42,.06);border:1px solid var(--line);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;right:-18px;top:-18px;width:80px;height:80px;border-radius:50%;background:var(--c,#fed7aa);opacity:.5}
+.kpi b{font-size:2rem;font-family:'Fredoka',sans-serif;display:block;line-height:1.1}
+.kpi span{color:var(--mut);font-size:.82rem;font-weight:600}
+.panel{background:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.06);border:1px solid var(--line);margin-bottom:16px}
+.panel h3{margin:0 0 12px;font-size:1rem}
+.chart{display:flex;align-items:flex-end;gap:12px;height:150px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.72rem;color:var(--mut)}
+.chart i{display:block;width:100%;max-width:46px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#fbbf24,#ea580c);min-height:4px}
+.chart em{font-style:normal;font-weight:800;color:var(--txt);margin-bottom:3px}
+.rowline{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.rowline:last-child{border:0}
+
+/* avatars, pills */
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:0 0 auto}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{border:1.5px solid #e2e8f0;background:#fff;border-radius:24px;padding:8px 16px;font-weight:700;cursor:pointer;color:#334155}
+.pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.pill i{font-style:normal;background:#ef4444;color:#fff;border-radius:12px;padding:0 7px;margin-left:5px;font-size:.72rem}
+.badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:.72rem;font-weight:800}
 .b-pending{background:#fef3c7;color:#92400e}.b-approved{background:#dcfce7;color:#166534}.b-rejected{background:#fee2e2;color:#991b1b}
 .b-new{background:#dbeafe;color:#1e40af}.b-confirmed{background:#fef3c7;color:#92400e}.b-delivered{background:#dcfce7;color:#166534}.b-cancelled{background:#fee2e2;color:#991b1b}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(15,23,42,.06);border:1px solid var(--line)}
+.card .hd{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.card .hd h3{margin:0;font-size:1.02rem}
+.meta{font-size:.86rem;color:#334155;margin:3px 0}
 .late{color:#b91c1c;font-weight:800}
-.login{max-width:420px;margin:12vh auto;text-align:center;background:#fff;border:2px solid var(--line);border-radius:22px;padding:30px}
-.err{color:#b91c1c;font-weight:700;min-height:1.3em}
-.empty{text-align:center;color:#64748b;padding:30px}
-input.search{width:100%;padding:11px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;margin-bottom:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}
+
+/* chats */
+.chatwrap{display:grid;grid-template-columns:340px 1fr;height:100%}
+.clist{background:#fff;border-right:1px solid var(--line);overflow-y:auto}
+.crow{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;border-bottom:1px solid var(--line)}
+.crow:hover{background:#fff7ed}.crow.on{background:#ffedd5}
+.crow .mid{flex:1;min-width:0}
+.crow b{display:block;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow small{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .rt{text-align:right;font-size:.7rem;color:var(--mut)}
+.crow .un{display:inline-block;background:#16a34a;color:#fff;border-radius:12px;padding:1px 8px;font-weight:800;margin-top:3px}
+.croom{min-width:0;height:100%;background:#fdf6ee}
+.croom .ph{height:100%;display:grid;place-items:center;color:var(--mut);text-align:center;padding:20px}
+.back{display:none}
+
+.toast{position:fixed;right:18px;top:18px;background:#0f172a;color:#fff;padding:12px 18px;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:9999;cursor:pointer;max-width:320px;border-left:5px solid #f59e0b}
+
+@media (max-width:860px){
+  #app{grid-template-columns:1fr;grid-template-rows:1fr auto;height:100dvh}
+  .rail{order:2;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;justify-content:space-around}
+  .logo,.rail .sp,.who,#alertBtn,#installBtn{display:none}
+  .nav{flex-direction:column;gap:2px;padding:7px 4px;font-size:.66rem;justify-content:center;text-align:center;position:relative;flex:1;min-width:0}
+  .nav .bd{position:absolute;top:2px;right:8%;margin:0;font-size:.62rem}
+  .nav .ic{font-size:1.25rem}
+  .stage{height:auto;min-height:0;overflow:hidden}
+  .top{padding:10px 14px}.top h2{font-size:1.05rem}.top input{max-width:none}
+  .view{padding:14px 12px 24px}
+  .grid{grid-template-columns:1fr}
+  .chatwrap{grid-template-columns:1fr}
+  .chatwrap .croom{display:none}
+  .chatwrap.room .clist{display:none}.chatwrap.room .croom{display:block}
+  .back{display:inline-flex}
+}
 </style>
 </head>
 <body>
 
 <div class="login" id="loginBox">
-  <h2 style="font-family:'Fredoka',sans-serif">Chipso Admin</h2>
-  <p>Sign in with the owner Google account.</p>
-  <button class="btn" id="loginBtn" type="button">Sign in with Google</button>
-  <p class="err" id="loginErr" role="alert"></p>
+  <div class="box">
+    <h1>Chipso Admin</h1>
+    <p>Sign in with the owner Google account</p>
+    <button class="btn" id="loginBtn" type="button">Sign in with Google</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </div>
 </div>
 
-<div id="panel" hidden>
-  <div class="top">
-    <b>Chipso Admin</b>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <span id="who" style="font-size:.8rem;opacity:.8"></span>
-      <button class="btn s o" id="installBtn" type="button" style="display:none">⬇ Install</button>
-      <button class="btn s dk" id="logoutBtn" type="button">Logout</button>
+<div id="app" hidden>
+  <aside class="rail">
+    <div class="logo">Chipso <small>ADMIN</small></div>
+    <button class="nav on" data-v="dash" type="button"><span class="ic">📊</span>Dashboard</button>
+    <button class="nav" data-v="chats" type="button"><span class="ic">💬</span>Chats<span class="bd" id="bdChats" hidden>0</span></button>
+    <button class="nav" data-v="shops" type="button"><span class="ic">🏪</span>Shops<span class="bd" id="bdShops" hidden>0</span></button>
+    <button class="nav" data-v="orders" type="button"><span class="ic">📦</span>Orders<span class="bd" id="bdOrders" hidden>0</span></button>
+    <div class="sp"></div>
+    <button class="nav" id="alertBtn" type="button" hidden><span class="ic">🔔</span>Enable alerts</button>
+    <button class="nav" id="installBtn" type="button" hidden><span class="ic">⬇</span>Install app</button>
+    <div class="who" id="who"></div>
+    <button class="nav long" id="logoutBtn" type="button"><span class="ic">🚪</span>Logout</button>
+  </aside>
+  <div class="stage">
+    <div class="top"><h2 id="title">Dashboard</h2><input id="search" placeholder="Search…" type="search"></div>
+    <div class="view" id="vDash"></div>
+    <div class="view chats" id="vChats" hidden>
+      <div class="chatwrap" id="chatwrap"><div class="clist" id="clist"></div><div class="croom" id="croom"><div class="ph">💬<br>Select a shop to start chatting</div></div></div>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="tabs" id="tabs"></div>
-    <input class="search" id="search" placeholder="Search shop, owner, phone…">
-    <div id="list"></div>
+    <div class="view" id="vShops" hidden></div>
+    <div class="view" id="vOrders" hidden></div>
   </div>
 </div>
 
@@ -67,6 +155,7 @@ input.search{width:100%;padding:11px 14px;border:1.5px solid #cbd5e1;border-radi
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFirestore, collection, doc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { mountChat, beep } from "./chat.js";
 
 /* ====== SETTINGS ====== */
 const firebaseConfig = {
@@ -78,112 +167,212 @@ const firebaseConfig = {
   appId: "1:857491576073:web:b35588a84db1d011936fd8",
   measurementId: "G-HEMT0BJ3TK"
 };
-const ADMIN_EMAIL = "shahid321bilal@gmail.com";   // MUST match the email in firestore.rules
+const ADMIN_EMAIL = "shahid321bilal@gmail.com";   // MUST match firestore.rules
 const REVIEW_HOURS = 24;
+const MIN_PACKS = 10;
+const PRODUCTS = [];  // admin does not place orders
+const QUICK = ["👋 Hello! How can I help?", "✅ Order confirmed", "🚚 Out for delivery today", "🙏 Thank you!", "📞 Please call us"];
 /* ====================== */
 
 const app = initializeApp(firebaseConfig, "chipso-admin"), auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
-let shops = [], orders = [], tab = "pending", unsubs = [];
+const st = { view: "dash", shopF: "pending", orderF: "all", sel: null, q: "" };
+let shops = [], orders = [], metas = {}, chat = null, unsubs = [], firstMeta = true;
 
-function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
-function btn(label, cls, fn) { const b = el("button", label, "btn s " + cls); b.type = "button"; b.onclick = fn; return b; }
-const waLink = (phone, text) => `https://wa.me/91${phone}?text=${encodeURIComponent(text)}`;
-function linkBtn(label, href, cls) { const a = el("a", label, "btn s " + cls); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const hue = s => { let h = 0; for (const c of String(s || "?")) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+function avatar(name) { const a = el("div", "av", (name || "?").trim().charAt(0).toUpperCase()); a.style.background = `linear-gradient(135deg,hsl(${hue(name)} 75% 55%),hsl(${(hue(name) + 40) % 360} 75% 42%))`; return a; }
+function btn(label, cls, fn) { const b = el("button", "btn s " + cls, label); b.type = "button"; b.onclick = fn; return b; }
+function link(label, href, cls) { const a = el("a", "btn s " + cls, label); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
+const waLink = (p, t) => `https://wa.me/91${p}?text=${encodeURIComponent(t)}`;
+const unread = m => m && m.lastFrom === "shop" && (m.lastMs || 0) > (m.adminSeenMs || 0);
+const shortTime = ms => { if (!ms) return ""; const d = new Date(ms), n = new Date(); return d.toDateString() === n.toDateString() ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString([], { day: "numeric", month: "short" }); };
 
+/* ---------- auth ---------- */
 $("loginBtn").onclick = async () => {
   $("loginErr").textContent = "";
   try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-  catch (e) { $("loginErr").textContent = e.code === "auth/unauthorized-domain" ? "Add this domain in Firebase → Authentication → Authorized domains." : (e.message || "Sign-in failed"); }
+  catch (e) { $("loginErr").textContent = e.code === "auth/unauthorized-domain" ? "Add this domain in Firebase → Authentication → Settings → Authorized domains." : (e.code === "auth/popup-closed-by-user" ? "" : (e.message || "Sign-in failed")); }
 };
 $("logoutBtn").onclick = () => signOut(auth);
 
 onAuthStateChanged(auth, user => {
-  unsubs.forEach(u => u()); unsubs = [];
+  unsubs.forEach(u => u()); unsubs = []; if (chat) { chat.destroy(); chat = null; }
   if (user && user.email === ADMIN_EMAIL) {
-    $("loginBox").hidden = true; $("panel").hidden = false; $("who").textContent = user.email;
-    unsubs.push(onSnapshot(collection(db, "shops"), s => { shops = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, e => alert("Shops: " + e.message)));
-    unsubs.push(onSnapshot(collection(db, "orders"), s => { orders = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, e => alert("Orders: " + e.message)));
+    $("loginBox").hidden = true; $("app").hidden = false; $("who").textContent = user.email;
+    if ("Notification" in window && Notification.permission === "default") $("alertBtn").hidden = false;
+    unsubs.push(onSnapshot(collection(db, "shops"), s => { shops = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }, e => alert("Shops: " + e.message)));
+    unsubs.push(onSnapshot(collection(db, "orders"), s => { orders = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }, e => alert("Orders: " + e.message)));
+    firstMeta = true;
+    unsubs.push(onSnapshot(collection(db, "chats"), s => {
+      s.docChanges().forEach(ch => {
+        const d = ch.doc.data(), prev = metas[ch.doc.id]; metas[ch.doc.id] = d;
+        if (!firstMeta && ch.type !== "removed" && d.lastFrom === "shop" && (!prev || (d.lastMs || 0) > (prev.lastMs || 0)) && d.lastMs > Date.now() - 30000) notifyNew(ch.doc.id, d);
+      });
+      firstMeta = false; renderAll();
+    }, () => { }));
   } else {
-    $("panel").hidden = true; $("loginBox").hidden = false;
-    if (user && !user.isAnonymous) { $("loginErr").textContent = "Signed in as " + user.email + " — this is not the admin email (" + ADMIN_EMAIL + ")."; signOut(auth); }
+    $("app").hidden = true; $("loginBox").hidden = false;
+    if (user && !user.isAnonymous) { $("loginErr").textContent = "Signed in as " + user.email + " — not the admin email (" + ADMIN_EMAIL + ")."; signOut(auth); }
   }
 });
 
-const count = st => shops.filter(s => s.status === st).length;
-const TABS = [["pending", "Pending"], ["approved", "Approved shops"], ["rejected", "Rejected"], ["orders", "Orders"]];
-function renderTabs() {
-  const box = $("tabs"); box.replaceChildren();
-  TABS.forEach(([k, label]) => {
-    const b = el("button", label, "tab" + (tab === k ? " on" : "")); b.type = "button";
-    const n = k === "orders" ? orders.filter(o => o.status === "new").length : count(k);
-    if ((k === "pending" || k === "orders") && n) b.appendChild(el("i", String(n)));
-    b.onclick = () => { tab = k; render(); };
-    box.appendChild(b);
-  });
-  const alerts = count("pending") + orders.filter(o => o.status === "new").length;
-  document.title = (alerts ? `(${alerts}) ` : "") + "Chipso Admin";
-}
-
-const setShop = (id, status) => updateDoc(doc(db, "shops", id), { status, decidedAt: serverTimestamp(), decidedMs: Date.now() }).catch(e => alert(e.message));
-const setOrder = (id, status) => updateDoc(doc(db, "orders", id), { status, updatedMs: Date.now() }).catch(e => alert(e.message));
-
-function shopCard(s) {
-  const c = el("div", null, "card");
-  const h = el("h3", s.shopName || "(no name)"); h.append(" ", el("span", s.status, "badge b-" + s.status));
-  c.append(h, el("div", "Owner: " + s.ownerName, "meta"), el("div", "Phone: " + s.phone, "meta"), el("div", "Location: " + s.location, "meta"));
-  if (s.status === "pending") {
-    const left = (s.createdMs || 0) + REVIEW_HOURS * 3600000 - Date.now();
-    const t = left > 0 ? `Review within: ${Math.floor(left / 3600000)}h ${Math.floor(left % 3600000 / 60000)}m left` : "⚠ 24-hour window passed";
-    c.appendChild(el("div", t, "meta" + (left <= 0 ? " late" : "")));
+/* ---------- notifications ---------- */
+function notifyNew(shopId, d) {
+  const viewing = st.view === "chats" && st.sel === shopId && document.visibilityState === "visible";
+  if (viewing) return;
+  beep();
+  const t = el("div", "toast", `💬 ${d.shopName || "Shop"}: ${d.lastText || "New message"}`);
+  t.onclick = () => { t.remove(); st.view = "chats"; st.sel = shopId; switchView(); openChat(shopId); };
+  document.body.appendChild(t); setTimeout(() => t.remove(), 6000);
+  if ("Notification" in window && Notification.permission === "granted" && document.visibilityState !== "visible") {
+    try { new Notification("Chipso • " + (d.shopName || "Shop"), { body: d.lastText || "New message", icon: "logo.png" }); } catch (e) { }
   }
-  const a = el("div", null, "acts");
-  if (s.status !== "approved") a.appendChild(btn("✔ Accept", "g", () => setShop(s.id, "approved")));
-  if (s.status !== "rejected") a.appendChild(btn(s.status === "approved" ? "⛔ Block" : "✖ Reject", "r", () => { if (confirm("Are you sure?")) setShop(s.id, "rejected"); }));
-  a.appendChild(linkBtn("📞 Call", "tel:+91" + s.phone, "dk"));
-  a.appendChild(linkBtn("💬 WhatsApp", waLink(s.phone, `Hi ${s.ownerName}, this is Chipso Foods regarding ${s.shopName}.`), "g"));
-  if (s.mapLink) a.appendChild(linkBtn("📍 GPS", s.mapLink, "o"));
-  a.appendChild(btn("🗑 Delete", "dk", () => { if (confirm("Delete this shop record?")) deleteDoc(doc(db, "shops", s.id)).catch(e => alert(e.message)); }));
-  c.appendChild(a);
-  return c;
+}
+$("alertBtn").onclick = async () => { try { await Notification.requestPermission(); } catch (e) { } $("alertBtn").hidden = true; };
+
+/* ---------- navigation ---------- */
+const TITLES = { dash: "Dashboard", chats: "Chats", shops: "Shops", orders: "Orders" };
+document.querySelectorAll(".nav[data-v]").forEach(b => b.onclick = () => { st.view = b.dataset.v; switchView(); });
+function switchView() {
+  document.querySelectorAll(".nav[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === st.view));
+  ["dash", "chats", "shops", "orders"].forEach(v => $("v" + v[0].toUpperCase() + v.slice(1)).hidden = st.view !== v);
+  $("title").textContent = TITLES[st.view]; $("search").hidden = st.view === "dash";
+  renderAll();
+}
+$("search").oninput = e => { st.q = e.target.value.trim().toLowerCase(); renderAll(); };
+const match = x => !st.q || [x.shopName, x.ownerName, x.phone, x.location].join(" ").toLowerCase().includes(st.q);
+
+function renderAll() {
+  const pend = shops.filter(s => s.status === "pending").length, newO = orders.filter(o => o.status === "new").length, un = Object.values(metas).filter(unread).length;
+  [["bdShops", pend], ["bdOrders", newO], ["bdChats", un]].forEach(([id, n]) => { $(id).hidden = !n; $(id).textContent = n; });
+  document.title = (pend + newO + un ? `(${pend + newO + un}) ` : "") + "Chipso Admin";
+  if (st.view === "dash") renderDash(); else if (st.view === "chats") renderChatList(); else if (st.view === "shops") renderShops(); else renderOrders();
 }
 
-function orderCard(o) {
-  const c = el("div", null, "card");
-  const h = el("h3", o.shopName || "Shop"); h.append(" ", el("span", o.status, "badge b-" + o.status));
-  c.append(h, el("div", new Date(o.createdMs || Date.now()).toLocaleString() + " · " + (o.totalPacks || 0) + " packs", "meta"));
-  (o.items || []).forEach(i => c.appendChild(el("div", `• ${i.name} × ${i.qty}`, "meta")));
-  if (o.note) c.appendChild(el("div", "Note: " + o.note, "meta"));
-  c.append(el("div", "Phone: " + o.phone, "meta"), el("div", "Deliver to: " + o.location, "meta"));
-  const a = el("div", null, "acts");
-  if (o.status === "new") a.appendChild(btn("✔ Confirm", "g", () => setOrder(o.id, "confirmed")));
-  if (o.status === "new" || o.status === "confirmed") a.appendChild(btn("🚚 Delivered", "g", () => setOrder(o.id, "delivered")));
-  if (o.status !== "cancelled" && o.status !== "delivered") a.appendChild(btn("✖ Cancel", "r", () => { if (confirm("Cancel this order?")) setOrder(o.id, "cancelled"); }));
-  a.appendChild(linkBtn("📞 Call", "tel:+91" + o.phone, "dk"));
-  a.appendChild(linkBtn("💬 WhatsApp", waLink(o.phone, `Hi, this is Chipso Foods. Your order status: ${o.status}.`), "g"));
-  if (o.mapLink) a.appendChild(linkBtn("📍 GPS", o.mapLink, "o"));
-  c.appendChild(a);
-  return c;
+/* ---------- dashboard ---------- */
+function renderDash() {
+  const v = $("vDash"); v.replaceChildren();
+  const today = new Date().toDateString();
+  const kp = [
+    ["Pending shops", shops.filter(s => s.status === "pending").length, "#fde68a"],
+    ["Approved shops", shops.filter(s => s.status === "approved").length, "#bbf7d0"],
+    ["New orders", orders.filter(o => o.status === "new").length, "#bfdbfe"],
+    ["Unread chats", Object.values(metas).filter(unread).length, "#fecaca"],
+    ["Orders today", orders.filter(o => new Date(o.createdMs || 0).toDateString() === today).length, "#e9d5ff"],
+    ["Packs delivered", orders.filter(o => o.status === "delivered").reduce((a, o) => a + (o.totalPacks || 0), 0), "#fed7aa"]
+  ];
+  const k = el("div", "kpis"); kp.forEach(([l, n, c]) => { const d = el("div", "kpi"); d.style.setProperty("--c", c); d.append(el("b", null, String(n)), el("span", null, l)); k.appendChild(d); }); v.appendChild(k);
+
+  const p = el("div", "panel"); p.appendChild(el("h3", null, "Orders — last 7 days"));
+  const ch = el("div", "chart"), days = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+  const counts = days.map(d => orders.filter(o => new Date(o.createdMs || 0).toDateString() === d.toDateString()).length), mx = Math.max(1, ...counts);
+  days.forEach((d, i) => { const c = el("div"); const bar = el("i"); bar.style.height = Math.max(4, counts[i] / mx * 100) + "px"; c.append(el("em", null, String(counts[i])), bar, el("span", null, d.toLocaleDateString([], { weekday: "short" }))); ch.appendChild(c); });
+  p.appendChild(ch); v.appendChild(p);
+
+  const a = el("div", "panel"); a.appendChild(el("h3", null, "Needs your attention"));
+  const todo = [];
+  shops.filter(s => s.status === "pending").forEach(s => todo.push({ t: "🏪 New shop request: " + s.shopName, sub: s.ownerName + " · " + s.phone, go: () => { st.view = "shops"; st.shopF = "pending"; switchView(); } }));
+  orders.filter(o => o.status === "new").forEach(o => todo.push({ t: `📦 New order: ${o.shopName} (${o.totalPacks} packs)`, sub: new Date(o.createdMs || 0).toLocaleString(), go: () => { st.view = "orders"; st.orderF = "new"; switchView(); } }));
+  Object.entries(metas).filter(([, m]) => unread(m)).forEach(([id, m]) => todo.push({ t: `💬 ${m.shopName || "Shop"}: ${m.lastText}`, sub: shortTime(m.lastMs), go: () => { st.view = "chats"; st.sel = id; switchView(); openChat(id); } }));
+  if (!todo.length) a.appendChild(el("div", "empty", "All caught up ✅"));
+  todo.slice(0, 12).forEach(x => { const r = el("div", "rowline"); const m = el("div"); m.append(el("b", null, x.t), el("div", "meta", x.sub)); r.appendChild(m); r.onclick = x.go; a.appendChild(r); });
+  v.appendChild(a);
 }
 
-function render() {
-  renderTabs();
-  const q = $("search").value.trim().toLowerCase();
-  const match = x => !q || [x.shopName, x.ownerName, x.phone, x.location].join(" ").toLowerCase().includes(q);
-  const list = $("list"); list.replaceChildren();
-  let rows;
-  if (tab === "orders") rows = orders.filter(match).sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0)).map(orderCard);
-  else rows = shops.filter(s => s.status === tab && match(s)).sort((a, b) => (a.createdMs || 0) - (b.createdMs || 0)).map(shopCard);
-  if (!rows.length) list.appendChild(el("div", "Nothing here.", "empty"));
-  rows.forEach(r => list.appendChild(r));
+/* ---------- chats ---------- */
+function renderChatList() {
+  const list = $("clist"); list.replaceChildren();
+  const rows = shops.filter(s => s.status === "approved" && match(s)).map(s => ({ s, m: metas[s.id] || {} })).sort((a, b) => (b.m.lastMs || 0) - (a.m.lastMs || 0));
+  if (!rows.length) list.appendChild(el("div", "empty", "No approved shops yet.<br>Approve a shop to start chatting.".replace("<br>", " ")));
+  rows.forEach(({ s, m }) => {
+    const r = el("div", "crow" + (st.sel === s.id ? " on" : "")); r.appendChild(avatar(s.shopName));
+    const mid = el("div", "mid"); mid.append(el("b", null, s.shopName), el("small", null, m.lastText ? (m.lastFrom === "admin" ? "You: " : "") + m.lastText : s.ownerName + " · " + s.phone)); r.appendChild(mid);
+    const rt = el("div", "rt"); rt.appendChild(el("div", null, shortTime(m.lastMs))); if (unread(m)) rt.appendChild(el("span", "un", "●")); r.appendChild(rt);
+    r.onclick = () => openChat(s.id); list.appendChild(r);
+  });
 }
-$("search").oninput = render;
-setInterval(() => { if (!$("panel").hidden && tab === "pending") render(); }, 60000);
+function openChat(id) {
+  const s = shops.find(x => x.id === id); if (!s) return;
+  st.sel = id; renderChatList();
+  $("chatwrap").classList.add("room");
+  if (chat) chat.destroy();
+  const room = $("croom"); room.replaceChildren(); const holder = el("div"); holder.style.height = "100%"; room.appendChild(holder);
+  chat = mountChat(holder, { db, role: "admin", shopId: id, shopName: s.shopName, header: { title: s.shopName, sub: s.ownerName + " · " + s.phone }, quick: QUICK, onIncoming: () => beep() });
+  const bk = el("button", "btn s d back", "←"); bk.type = "button"; bk.onclick = () => { $("chatwrap").classList.remove("room"); }; chat.actions.append(bk);
+  chat.actions.append(link("📞", "tel:+91" + s.phone, "d"));
+  chat.actions.children[0].style.order = -1;
+}
+
+/* ---------- shops ---------- */
+const setShop = (id, status) => updateDoc(doc(db, "shops", id), { status, decidedAt: serverTimestamp(), decidedMs: Date.now() }).catch(e => alert(e.message));
+function renderShops() {
+  const v = $("vShops"); v.replaceChildren();
+  const pills = el("div", "pills");
+  [["pending", "Pending"], ["approved", "Approved"], ["rejected", "Rejected"]].forEach(([k, l]) => {
+    const b = el("button", "pill" + (st.shopF === k ? " on" : ""), l); b.type = "button";
+    const n = shops.filter(s => s.status === k).length; if (n) b.appendChild(el("i", null, String(n)));
+    b.onclick = () => { st.shopF = k; renderShops(); }; pills.appendChild(b);
+  });
+  v.appendChild(pills);
+  const g = el("div", "grid");
+  shops.filter(s => s.status === st.shopF && match(s)).sort((a, b) => (a.createdMs || 0) - (b.createdMs || 0)).forEach(s => {
+    const c = el("div", "card"), hd = el("div", "hd"); hd.appendChild(avatar(s.shopName));
+    const t = el("div"); t.append(el("h3", null, s.shopName || "(no name)"), el("span", "badge b-" + s.status, s.status)); hd.appendChild(t); c.appendChild(hd);
+    c.append(el("div", "meta", "👤 " + s.ownerName), el("div", "meta", "📞 " + s.phone), el("div", "meta", "📍 " + s.location));
+    if (s.status === "pending") { const left = (s.createdMs || 0) + REVIEW_HOURS * 3600000 - Date.now(); c.appendChild(el("div", "meta" + (left <= 0 ? " late" : ""), left > 0 ? `⏳ ${Math.floor(left / 3600000)}h ${Math.floor(left % 3600000 / 60000)}m left to review` : "⚠ 24-hour window passed")); }
+    const a = el("div", "acts");
+    if (s.status !== "approved") a.appendChild(btn("✔ Accept", "g", () => setShop(s.id, "approved")));
+    if (s.status !== "rejected") a.appendChild(btn(s.status === "approved" ? "⛔ Block" : "✖ Reject", "r", () => { if (confirm("Are you sure?")) setShop(s.id, "rejected"); }));
+    if (s.status === "approved") a.appendChild(btn("💬 Chat", "", () => { st.view = "chats"; switchView(); openChat(s.id); }));
+    a.appendChild(link("📞 Call", "tel:+91" + s.phone, "d")); a.appendChild(link("WhatsApp", waLink(s.phone, `Hi ${s.ownerName}, this is Chipso Foods.`), "g"));
+    if (s.mapLink) a.appendChild(link("📍 Map", s.mapLink, "o"));
+    a.appendChild(btn("🗑", "d", () => { if (confirm("Delete this shop record?")) deleteDoc(doc(db, "shops", s.id)).catch(e => alert(e.message)); }));
+    c.appendChild(a); g.appendChild(c);
+  });
+  if (!g.children.length) g.appendChild(el("div", "empty", "Nothing here."));
+  v.appendChild(g);
+}
+
+/* ---------- orders ---------- */
+const setOrder = (id, status) => updateDoc(doc(db, "orders", id), { status, updatedMs: Date.now() }).catch(e => alert(e.message));
+function renderOrders() {
+  const v = $("vOrders"); v.replaceChildren();
+  const pills = el("div", "pills");
+  [["all", "All"], ["new", "New"], ["confirmed", "Confirmed"], ["delivered", "Delivered"], ["cancelled", "Cancelled"]].forEach(([k, l]) => {
+    const b = el("button", "pill" + (st.orderF === k ? " on" : ""), l); b.type = "button";
+    if (k === "new") { const n = orders.filter(o => o.status === "new").length; if (n) b.appendChild(el("i", null, String(n))); }
+    b.onclick = () => { st.orderF = k; renderOrders(); }; pills.appendChild(b);
+  });
+  v.appendChild(pills);
+  const g = el("div", "grid");
+  orders.filter(o => (st.orderF === "all" || o.status === st.orderF) && match(o)).sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0)).forEach(o => {
+    const c = el("div", "card"), hd = el("div", "hd"); hd.appendChild(avatar(o.shopName));
+    const t = el("div"); t.append(el("h3", null, o.shopName || "Shop"), el("span", "badge b-" + o.status, o.status)); hd.appendChild(t); c.appendChild(hd);
+    c.appendChild(el("div", "meta", new Date(o.createdMs || 0).toLocaleString() + " · " + (o.totalPacks || 0) + " packs"));
+    (o.items || []).forEach(i => c.appendChild(el("div", "meta", `• ${i.name} × ${i.qty}`)));
+    if (o.note) c.appendChild(el("div", "meta", "📝 " + o.note));
+    c.append(el("div", "meta", "📞 " + o.phone), el("div", "meta", "📍 " + o.location));
+    const a = el("div", "acts");
+    if (o.status === "new") a.appendChild(btn("✔ Confirm", "g", () => setOrder(o.id, "confirmed")));
+    if (o.status === "new" || o.status === "confirmed") a.appendChild(btn("🚚 Delivered", "g", () => setOrder(o.id, "delivered")));
+    if (o.status !== "cancelled" && o.status !== "delivered") a.appendChild(btn("✖ Cancel", "r", () => { if (confirm("Cancel this order?")) setOrder(o.id, "cancelled"); }));
+    a.appendChild(btn("💬 Chat", "", () => { st.view = "chats"; switchView(); openChat(o.shopId); }));
+    a.appendChild(link("📞 Call", "tel:+91" + o.phone, "d"));
+    if (o.mapLink) a.appendChild(link("📍 Map", o.mapLink, "o"));
+    c.appendChild(a); g.appendChild(c);
+  });
+  if (!g.children.length) g.appendChild(el("div", "empty", "No orders."));
+  v.appendChild(g);
+}
+
+setInterval(() => { if (!$("app").hidden && (st.view === "shops" || st.view === "dash")) renderAll(); }, 60000);
 
 let deferred;
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("installBtn").style.display = "inline-block"; });
-$("installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("installBtn").style.display = "none"; };
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("installBtn").hidden = false; });
+$("installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("installBtn").hidden = true; };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
 </script>
 </body>
 </html>
