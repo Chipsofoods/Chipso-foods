@@ -52,6 +52,10 @@ input:focus,textarea:focus{outline:3px solid #fbbf24;border-color:var(--orange)}
 .hist{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--soft)}
 .hist small{color:#64748b}
 .shopbox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.9rem}
+.tabs2{display:flex;gap:8px;margin-bottom:14px;background:#fff;border:2px solid var(--line);border-radius:40px;padding:5px}
+.tabs2 .t{flex:1;border:0;background:transparent;border-radius:34px;padding:10px 8px;font:inherit;font-weight:800;color:#475569;cursor:pointer}
+.tabs2 .t.on{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;box-shadow:0 6px 16px rgba(234,88,12,.3)}
+.tabs2 i{font-style:normal;background:#ef4444;color:#fff;border-radius:12px;padding:0 7px;font-size:.72rem;margin-left:4px}
 #installBtn{display:none}
 </style>
 </head>
@@ -143,6 +147,13 @@ input:focus,textarea:focus{outline:3px solid #fbbf24;border-color:var(--orange)}
       <div class="shopbox" id="orderShopInfo"></div>
     </div>
 
+    <div class="tabs2" id="shopTabs">
+      <button class="t on" data-t="Chat" type="button">💬 Chat <i id="chatBadge" hidden>0</i></button>
+      <button class="t" data-t="Order" type="button">📦 Order</button>
+      <button class="t" data-t="Hist" type="button">🧾 My orders</button>
+    </div>
+    <div id="tabChat"><div class="card" style="padding:0;overflow:hidden"><div id="chatRoot" style="height:68vh;min-height:430px"></div></div></div>
+    <div id="tabOrder" hidden>
     <div class="card">
       <h2>Stock finished? Place a reorder</h2>
       <p>Choose how many packs (150g) you need. We will confirm and deliver to your shop.</p>
@@ -156,9 +167,12 @@ input:focus,textarea:focus{outline:3px solid #fbbf24;border-color:var(--orange)}
       <p><a class="btn wa small" id="waOrder" target="_blank" rel="noopener" hidden>📲 Also notify on WhatsApp</a></p>
     </div>
 
+    </div>
+    <div id="tabHist" hidden>
     <div class="card">
       <h2>My orders</h2>
       <div id="myOrders"><p class="hint">No orders yet.</p></div>
+    </div>
     </div>
   </section>
 </main>
@@ -167,6 +181,7 @@ input:focus,textarea:focus{outline:3px solid #fbbf24;border-color:var(--orange)}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFirestore, doc, setDoc, deleteDoc, addDoc, collection, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { mountChat, beep } from "./chat.js";
 
 /* ====== SETTINGS ====== */
 const firebaseConfig = {
@@ -196,6 +211,7 @@ const $ = id => document.getElementById(id);
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+let chat = null, curTab = "Chat", unreadN = 0;
 let uid = null, shop = null, gps = "", timer = null, unsubShop = null, unsubOrders = null, wantForm = false, wantNo = false;
 
 const wa = text => `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(text)}`;
@@ -257,6 +273,7 @@ $("reRegister").onclick = async () => {
 /* ---------- routing by shop status ---------- */
 function route() {
   clearInterval(timer);
+  if ((!shop || shop.status !== "approved") && chat) { chat.destroy(); chat = null; }
   if (!shop) {
     if (unsubOrders) { unsubOrders(); unsubOrders = null; }
     return show(wantForm ? "sForm" : wantNo ? "sNo" : "sGate");
@@ -319,6 +336,14 @@ function setupOrder() {
   $("orderShopName").textContent = shop.shopName;
   infoBox($("orderShopInfo"), shop);
   buildProducts(); updateTotal();
+  if (!chat) {
+    chat = mountChat($("chatRoot"), {
+      db, role: "shop", shopId: uid, shopName: shop.shopName, shop, products: PRODUCTS, minPacks: MIN_TOTAL_PACKS,
+      header: { title: "Chipso Foods", sub: "Chat with us • orders, questions, photos, voice" },
+      onIncoming: () => { beep(); if (curTab !== "Chat") { unreadN++; $("chatBadge").textContent = unreadN; $("chatBadge").hidden = false; } }
+    });
+    chat.setActive(curTab === "Chat");
+  }
   if (!unsubOrders) {
     unsubOrders = onSnapshot(query(collection(db, "orders"), where("shopId", "==", uid)), snap => {
       const box = $("myOrders"); box.replaceChildren();
@@ -359,6 +384,15 @@ $("sendOrder").onclick = async () => {
     err.textContent = x.code === "permission-denied" ? "Your shop is not approved yet or rules are not published." : "Could not send order. Try again.";
   } finally { btn.disabled = false; }
 };
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("#shopTabs .t").forEach(b => b.onclick = () => {
+  curTab = b.dataset.t;
+  document.querySelectorAll("#shopTabs .t").forEach(x => x.classList.toggle("on", x === b));
+  ["Chat", "Order", "Hist"].forEach(t => $("tab" + t).hidden = t !== curTab);
+  if (chat) chat.setActive(curTab === "Chat");
+  if (curTab === "Chat") { unreadN = 0; $("chatBadge").hidden = true; }
+});
 
 /* ---------- auth + live shop doc ---------- */
 onAuthStateChanged(auth, user => {
