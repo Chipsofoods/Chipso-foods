@@ -113,6 +113,11 @@ button{font:inherit}
   .chatwrap .croom{display:none}
   .chatwrap.room .clist{display:none}.chatwrap.room .croom{display:block}
   .back{display:inline-flex}
+  .btn.s{padding:11px 16px;font-size:.85rem}
+  .pill{padding:10px 16px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi b{font-size:1.7rem}
+  .toast{left:12px;right:12px;top:12px;max-width:none}
 }
 </style>
 </head>
@@ -365,6 +370,12 @@ function renderOrders() {
   });
   if (!g.children.length) g.appendChild(el("div", "empty", "No orders."));
   v.appendChild(g);
+}
+
+/* phone keyboard: keep the panel inside the visible area */
+if (window.visualViewport) {
+  const fit = () => { const a = $("app"); if (a.hidden || innerWidth > 860) { a.style.height = ""; return; } a.style.height = visualViewport.height + "px"; window.scrollTo(0, 0); };
+  visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit);
 }
 
 setInterval(() => { if (!$("app").hidden && (st.view === "shops" || st.view === "dash")) renderAll(); }, 60000);
