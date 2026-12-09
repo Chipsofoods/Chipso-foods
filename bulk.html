@@ -2,103 +2,145 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Chipso Foods | Shop & Bulk Orders</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ea580c">
+<meta name="theme-color" content="#0b132b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@300;400;600;800&family=Anek+Malayalam:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--orange:#ea580c;--amber:#f59e0b;--dark:#0f172a;--slate:#1e293b;--bg:#fffdfa;--soft:#fff7ed;--line:rgba(249,115,22,.25);--cyan:#38bdf8}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Outfit','Anek Malayalam',sans-serif;background:var(--bg);color:#1f2937;line-height:1.55;min-height:100vh}
+:root{--orange:#ea580c;--amber:#f59e0b;--navy:#0b132b;--navy2:#1c2541;--cream:#fdf6ee;--line:rgba(249,115,22,.25);--mut:#64748b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,input,textarea{touch-action:manipulation}
+body{margin:0;font-family:'Outfit','Anek Malayalam',sans-serif;color:#1f2937;line-height:1.55;background:linear-gradient(180deg,#0b132b 0,#1c2541 320px,#fdf6ee 320px);min-height:100vh}
+body.appmode{background:radial-gradient(circle at 20% 0,#1c2541,#0b132b 70%);overflow:hidden;overscroll-behavior:none}
 [hidden]{display:none!important}
-.topbar{background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:3px solid var(--orange);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.brand{font-family:'Fredoka',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;text-decoration:none}
-.brand small{color:#fbbf24;font-size:.8rem;letter-spacing:2px;margin-left:6px;font-family:'Outfit',sans-serif}
-.topbar a.back{color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:30px}
-main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
-.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 25px rgba(245,158,11,.1);margin-bottom:18px}
-h1{font-size:1.7rem;margin:0 0 8px;color:var(--dark)}
-h2{font-size:1.3rem;margin:0 0 8px;color:var(--dark)}
-p{margin:6px 0 14px;color:#334155}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);padding:13px 26px;border-radius:40px;box-shadow:0 8px 20px rgba(234,88,12,.25);text-decoration:none}
+button{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);padding:13px 26px;border-radius:40px;box-shadow:0 8px 20px rgba(234,88,12,.28);text-decoration:none}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 .btn.alt{background:#fff;color:var(--orange);border:2px solid var(--orange);box-shadow:none}
-.btn.wa{background:linear-gradient(135deg,#22c55e,#16a34a)}
-.btn.small{padding:8px 16px;font-size:.85rem}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.row .btn{flex:1 1 180px}
-label{display:block;font-weight:700;font-size:.88rem;margin:14px 0 5px}
-input,textarea{width:100%;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff}
-input:focus,textarea:focus{outline:3px solid #fbbf24;border-color:var(--orange)}
-.hint{font-size:.8rem;color:#64748b;margin-top:4px}
+.btn.wa{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 8px 20px rgba(22,163,74,.25)}
+.btn.small{padding:8px 16px;font-size:.84rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row .btn{flex:1 1 170px}
+
+/* ===== flow (before approval) ===== */
+#flow{max-width:560px;margin:0 auto;padding:22px 16px 50px}
+.hero{text-align:center;color:#fff;padding:8px 0 26px}
+.hero .lg{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85);box-shadow:0 12px 30px rgba(0,0,0,.35);background:#fff}
+.hero h1{font-family:'Fredoka',sans-serif;margin:10px 0 0;font-size:2rem;background:linear-gradient(90deg,#fde68a,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:2px 0 0;color:#cbd5e1;font-size:.9rem;letter-spacing:.4px}
+.steps{display:flex;justify-content:center;gap:8px;margin:16px 0 0}
+.steps span{font-size:.72rem;font-weight:800;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.1);color:#94a3b8}
+.steps span.on{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff}
+.steps span.done{background:rgba(34,197,94,.25);color:#86efac}
+.back-home{position:absolute;left:14px;top:14px;color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:0 20px 45px rgba(15,23,42,.18);margin-bottom:16px}
+h1.t,h2.t{margin:0 0 8px;color:#0f172a}
+h1.t{font-size:1.55rem}h2.t{font-size:1.2rem}
+.card p{margin:6px 0 14px;color:#334155}
+label{display:block;font-weight:700;font-size:.86rem;margin:14px 0 5px;color:#334155}
+input,textarea{width:100%;padding:13px 15px;border:1.5px solid #e2e8f0;border-radius:14px;font:inherit;font-size:16px;background:#f8fafc}
+input:focus,textarea:focus{outline:none;border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(249,115,22,.15)}
+.hint{font-size:.8rem;color:var(--mut);margin-top:4px}
 .err{color:#b91c1c;font-weight:700;font-size:.88rem;min-height:1.2em;margin-top:10px}
-.ok{color:#15803d;font-weight:700}
-.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:800}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.76rem;font-weight:800}
 .b-pending{background:#fef3c7;color:#92400e}.b-approved{background:#dcfce7;color:#166534}.b-rejected{background:#fee2e2;color:#991b1b}
 .b-new{background:#dbeafe;color:#1e40af}.b-confirmed{background:#fef3c7;color:#92400e}.b-delivered{background:#dcfce7;color:#166534}.b-cancelled{background:#fee2e2;color:#991b1b}
-.timer{font-family:'Fredoka',sans-serif;font-size:2.4rem;color:var(--orange);text-align:center;margin:10px 0;letter-spacing:2px}
-.prod{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
-.prod:last-child{border-bottom:0}
-.prod b{display:block}.prod span{font-size:.8rem;color:#64748b}
-.qty{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:40px;padding:4px 8px}
-.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--orange);background:#fff;color:var(--orange);font-weight:800;font-size:1.1rem;cursor:pointer}
-.qty input{width:56px;text-align:center;border:0;background:transparent;padding:4px;font-weight:800}
-.hist{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--soft)}
-.hist small{color:#64748b}
-.shopbox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.9rem}
-.tabs2{display:flex;gap:8px;margin-bottom:14px;background:#fff;border:2px solid var(--line);border-radius:40px;padding:5px}
-.tabs2 .t{flex:1;border:0;background:transparent;border-radius:34px;padding:10px 8px;font:inherit;font-weight:800;color:#475569;cursor:pointer}
-.tabs2 .t.on{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;box-shadow:0 6px 16px rgba(234,88,12,.3)}
-.tabs2 i{font-style:normal;background:#ef4444;color:#fff;border-radius:12px;padding:0 7px;font-size:.72rem;margin-left:4px}
+.timer{font-family:'Fredoka',sans-serif;font-size:2.6rem;color:var(--orange);text-align:center;margin:8px 0;letter-spacing:3px}
+.shopbox{background:#fff7ed;border:1px solid var(--line);border-radius:16px;padding:12px 15px;font-size:.9rem}
+.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:20px;padding:16px;cursor:pointer;margin-top:12px;transition:.15s}
+.choice:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 10px 24px rgba(234,88,12,.15)}
+.choice .em{font-size:1.9rem}.choice b{display:block;font-size:1.02rem}.choice small{color:var(--mut)}
+
+/* ===== app shell (approved) ===== */
+#appShell{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:var(--cream);position:relative;overflow:hidden}
+@media (min-width:600px){#appShell{height:min(920px,96dvh);margin-top:2dvh;border-radius:30px;box-shadow:0 40px 90px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12)}}
+.ah{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(135deg,#0b132b,#1c2541);color:#fff;border-bottom:3px solid var(--orange)}
+.ah img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid rgba(255,255,255,.7)}
+.ah .tt{flex:1;min-width:0}.ah .tt b{display:flex;align-items:center;gap:6px;font-size:1.02rem}
+.ah .tt b i{font-style:normal;background:#38bdf8;color:#0b132b;width:16px;height:16px;border-radius:50%;font-size:.65rem;display:grid;place-items:center}
+.ah .tt small{color:#94a3b8;font-size:.74rem}
+.ah a,.ah button.ib{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);background:transparent;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;font-size:1rem}
+.pane{flex:1;min-height:0;position:relative}
+.tabpane{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain}
+#paneChat{overflow:hidden}
+.tabbar{display:flex;background:#fff;border-top:1px solid rgba(15,23,42,.08);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(15,23,42,.06)}
+.tabbar button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 2px;border-radius:16px;font-size:.7rem;font-weight:800;color:#64748b;cursor:pointer;position:relative}
+.tabbar button .ic{font-size:1.3rem}
+.tabbar button.on{color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 6px 16px rgba(234,88,12,.3)}
+.tabbar i{position:absolute;top:2px;right:18%;font-style:normal;background:#ef4444;color:#fff;border-radius:12px;padding:0 6px;font-size:.62rem}
+
+/* order tab */
+.sect{padding:16px 14px 110px}
+.sect h2{margin:0 0 2px;font-size:1.2rem}.sect .sub{color:var(--mut);font-size:.85rem;margin-bottom:14px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(15,23,42,.07);border:1px solid rgba(15,23,42,.05);display:flex;flex-direction:column}
+.pc .im{height:110px;background:linear-gradient(135deg,#fff7ed,#ffedd5);display:grid;place-items:center;font-size:2.4rem;overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .bd{padding:10px 12px 12px}.pc b{display:block;font-size:.95rem}.pc small{color:var(--mut);font-size:.75rem}
+.qty{display:flex;align-items:center;justify-content:space-between;margin-top:8px;background:#fff7ed;border:1px solid var(--line);border-radius:30px;padding:3px}
+.qty button{width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--orange);font-weight:800;font-size:1.1rem;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.qty input{width:44px;text-align:center;border:0;background:transparent;padding:2px;font-weight:800;font-size:16px;box-shadow:none}
+.pc.has{outline:2.5px solid var(--orange)}
+.cart{position:absolute;left:12px;right:12px;bottom:10px;background:linear-gradient(135deg,#0b132b,#1c2541);color:#fff;border-radius:22px;padding:10px 12px 10px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px rgba(11,19,43,.45);z-index:3}
+.cart .tl{flex:1;font-weight:800}.cart .tl small{display:block;color:#94a3b8;font-weight:500;font-size:.72rem}
+.cart .btn{padding:11px 20px}
+.note{margin-top:14px}
+.hist{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(15,23,42,.06);border:1px solid rgba(15,23,42,.05)}
+.hist .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hist small{color:var(--mut)}
+.hist ul{margin:6px 0;padding-left:18px;font-size:.9rem}
+.prof{background:linear-gradient(135deg,#0b132b,#1c2541);color:#fff;border-radius:24px;padding:22px;text-align:center;margin-bottom:14px}
+.prof .av{width:70px;height:70px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.prof h2{margin:0;color:#fff}.prof small{color:#cbd5e1}
+.info{background:#fff;border-radius:18px;padding:6px 16px;margin-bottom:12px;border:1px solid rgba(15,23,42,.05)}
+.info div{padding:11px 0;border-bottom:1px solid rgba(15,23,42,.06);font-size:.92rem}.info div:last-child{border:0}
+.info span{display:block;color:var(--mut);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:22px;font-size:.85rem;z-index:30;white-space:nowrap}
 #installBtn{display:none}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <a class="brand" href="index.html">Chipso<small>BULK</small></a>
-  <div style="display:flex;gap:8px;align-items:center">
-    <button class="btn small alt" id="installBtn" type="button">⬇ Install App</button>
-    <a class="back" href="index.html">← Home</a>
-  </div>
-</div>
 
-<main>
-  <!-- LOADING -->
+<!-- ============ FLOW (before approval) ============ -->
+<div id="flow">
+  <a class="back-home" href="index.html">← Home</a>
+  <div class="hero">
+    <img class="lg" src="logo.png" alt="Chipso" onerror="this.style.display='none'">
+    <h1>Chipso Foods</h1>
+    <p>WHOLESALE PARTNER PORTAL</p>
+    <div class="steps" id="steps"><span data-s="1">1 Shop</span><span data-s="2">2 Approval</span><span data-s="3">3 Order</span></div>
+  </div>
+
   <section class="screen card" id="sLoading"><p>Loading…</p></section>
 
-  <!-- STEP 1: IS THIS FOR A SHOP? -->
   <section class="screen card" id="sGate" hidden>
-    <h1>🏪 Bulk Order Portal</h1>
-    <p>This portal is for <b>shops, supermarkets and retailers</b> who want to stock Chipso snacks.</p>
-    <h2>Is this order for a shop?</h2>
-    <div class="row">
-      <button class="btn" id="gateYes" type="button">Yes, I own / run a shop</button>
-      <button class="btn alt" id="gateNo" type="button">No, it's for personal use</button>
-    </div>
+    <h1 class="t">Welcome 👋</h1>
+    <p>This portal is for <b>shops, supermarkets and retailers</b> who want to stock Chipso snacks and chat with us directly.</p>
+    <h2 class="t">Is this order for a shop?</h2>
+    <button class="choice" id="gateYes" type="button"><span class="em">🏪</span><span><b>Yes, I run a shop</b><small>Register and start ordering in bulk</small></span></button>
+    <button class="choice" id="gateNo" type="button"><span class="em">🙋</span><span><b>No, it's for personal use</b><small>Find out where to buy Chipso</small></span></button>
   </section>
 
-  <!-- NOT A SHOP -->
   <section class="screen card" id="sNo" hidden>
-    <h1>Sorry, this section is only for shops 🙏</h1>
+    <h1 class="t">Sorry, this section is only for shops 🙏</h1>
     <p>Bulk orders are delivered directly to registered shops at wholesale arrangement, so we cannot accept personal or single-household orders here.</p>
-    <p>You can find Chipso snacks at your nearest shop, or contact us directly and we will tell you where to buy.</p>
+    <p>You can find Chipso snacks at your nearest shop. Message us and we will tell you where to buy.</p>
     <div class="row">
-      <a class="btn wa" id="waPersonal" target="_blank" rel="noopener">📲 Ask us on WhatsApp</a>
+      <a class="btn wa" id="waPersonal" target="_blank" rel="noopener">📲 Ask on WhatsApp</a>
       <a class="btn alt" href="index.html">← Back to Home</a>
     </div>
     <p style="margin-top:14px"><button class="btn small alt" id="noBack" type="button">I'm actually a shop owner</button></p>
   </section>
 
-  <!-- SHOP REGISTRATION FORM -->
   <section class="screen card" id="sForm" hidden>
-    <h1>Register your shop</h1>
-    <p>Fill in your shop details. We will check and approve within <b>24 hours</b>. Only approved shops can place bulk orders.</p>
+    <h1 class="t">Register your shop</h1>
+    <p>We will check your details and approve within <b>24 hours</b>. Only approved shops can chat and order.</p>
     <form id="shopForm" novalidate>
       <label for="fShop">Shop name *</label>
       <input id="fShop" maxlength="80" autocomplete="organization" required>
@@ -108,7 +150,7 @@ input:focus,textarea:focus{outline:3px solid #fbbf24;border-color:var(--orange)}
       <input id="fPhone" type="tel" inputmode="numeric" maxlength="14" placeholder="10-digit mobile number" autocomplete="tel" required>
       <label for="fLoc">Shop location / full address *</label>
       <textarea id="fLoc" rows="3" maxlength="300" placeholder="Shop address, town, landmark, PIN code" required></textarea>
-      <div style="margin-top:8px"><button class="btn small alt" id="gpsBtn" type="button">📍 Add my current GPS location</button> <span class="hint" id="gpsNote"></span></div>
+      <div style="margin-top:10px"><button class="btn small alt" id="gpsBtn" type="button">📍 Add my GPS location</button> <span class="hint" id="gpsNote"></span></div>
       <p class="err" id="formErr" role="alert"></p>
       <div class="row">
         <button class="btn" id="submitShop" type="submit">Send for approval</button>
@@ -117,65 +159,72 @@ input:focus,textarea:focus{outline:3px solid #fbbf24;border-color:var(--orange)}
     </form>
   </section>
 
-  <!-- PENDING -->
   <section class="screen card" id="sPending" hidden>
     <span class="badge b-pending">⏳ Waiting for approval</span>
-    <h1 style="margin-top:10px">Your request is submitted</h1>
-    <p>We will check your shop details and approve within 24 hours. This page updates automatically when approved.</p>
+    <h1 class="t" style="margin-top:10px">Request submitted</h1>
+    <p>We will approve within 24 hours. This page opens your chat automatically once approved.</p>
     <div class="timer" id="countdown">--:--:--</div>
     <p class="hint" style="text-align:center" id="countdownNote">Time left in our 24-hour review window</p>
     <div class="shopbox" id="pendingShop"></div>
     <p style="margin-top:14px"><a class="btn wa small" id="waPending" target="_blank" rel="noopener">📲 Message us on WhatsApp</a></p>
   </section>
 
-  <!-- REJECTED -->
   <section class="screen card" id="sRejected" hidden>
     <span class="badge b-rejected">Not approved</span>
-    <h1 style="margin-top:10px">We could not approve this request</h1>
+    <h1 class="t" style="margin-top:10px">We could not approve this request</h1>
     <p>Please contact us on WhatsApp to confirm your shop details, or register again with correct details.</p>
     <div class="row">
       <a class="btn wa" id="waRejected" target="_blank" rel="noopener">📲 Contact us</a>
       <button class="btn alt" id="reRegister" type="button">Register again</button>
     </div>
   </section>
+</div>
 
-  <!-- APPROVED: ORDER PAGE -->
-  <section class="screen" id="sOrder" hidden>
-    <div class="card">
-      <span class="badge b-approved">✅ Approved shop</span>
-      <h1 style="margin-top:10px" id="orderShopName"></h1>
-      <div class="shopbox" id="orderShopInfo"></div>
-    </div>
+<!-- ============ APP SHELL (approved shops) ============ -->
+<div id="appShell" hidden>
+  <div class="ah">
+    <img src="logo.png" alt="Chipso" onerror="this.style.visibility='hidden'">
+    <div class="tt"><b>Chipso Foods <i>✓</i></b><small>Official wholesale support</small></div>
+    <button class="ib" id="installBtn" type="button" title="Install app">⬇</button>
+    <a href="index.html" title="Home">🏠</a>
+  </div>
+  <div class="pane">
+    <div class="tabpane" id="paneChat"><div id="chatRoot" style="height:100%"></div></div>
 
-    <div class="tabs2" id="shopTabs">
-      <button class="t on" data-t="Chat" type="button">💬 Chat <i id="chatBadge" hidden>0</i></button>
-      <button class="t" data-t="Order" type="button">📦 Order</button>
-      <button class="t" data-t="Hist" type="button">🧾 My orders</button>
-    </div>
-    <div id="tabChat"><div class="card" style="padding:0;overflow:hidden"><div id="chatRoot" style="height:68vh;min-height:430px"></div></div></div>
-    <div id="tabOrder" hidden>
-    <div class="card">
-      <h2>Stock finished? Place a reorder</h2>
-      <p>Choose how many packs (150g) you need. We will confirm and deliver to your shop.</p>
-      <div id="prodList"></div>
-      <label for="oNote">Note (optional)</label>
-      <textarea id="oNote" rows="2" maxlength="300" placeholder="Preferred delivery day, special request…"></textarea>
-      <p class="hint" id="totalLine"></p>
-      <p class="err" id="orderErr" role="alert"></p>
-      <button class="btn" id="sendOrder" type="button">📦 Send order to Chipso</button>
-      <p class="ok" id="orderOk" style="margin-top:12px" hidden></p>
-      <p><a class="btn wa small" id="waOrder" target="_blank" rel="noopener" hidden>📲 Also notify on WhatsApp</a></p>
+    <div class="tabpane" id="paneOrder" hidden>
+      <div class="sect">
+        <h2>New order</h2>
+        <div class="sub">Pick quantity in packs (150g). Minimum <span id="minTxt"></span> packs.</div>
+        <div class="pgrid" id="pgrid"></div>
+        <textarea class="note" id="oNote" rows="2" maxlength="300" placeholder="Note: preferred delivery day, special request…"></textarea>
+        <p class="err" id="orderErr" role="alert"></p>
+      </div>
+      <div class="cart"><div class="tl"><span id="cartTotal">0 packs</span><small id="cartSub">Choose products above</small></div><button class="btn" id="sendOrder" type="button">Send order ➤</button></div>
     </div>
 
+    <div class="tabpane" id="paneHist" hidden>
+      <div class="sect"><h2>My orders</h2><div class="sub">Live status of your orders</div><div id="myOrders"><p class="hint">No orders yet.</p></div></div>
     </div>
-    <div id="tabHist" hidden>
-    <div class="card">
-      <h2>My orders</h2>
-      <div id="myOrders"><p class="hint">No orders yet.</p></div>
+
+    <div class="tabpane" id="paneShop" hidden>
+      <div class="sect">
+        <div class="prof"><div class="av" id="pAv">S</div><h2 id="pName"></h2><small id="pOwner"></small><div style="margin-top:8px"><span class="badge b-approved">✅ Approved shop</span></div></div>
+        <div class="info" id="pInfo"></div>
+        <div class="row" style="margin-top:6px">
+          <a class="btn wa" id="waSupport" target="_blank" rel="noopener">📲 WhatsApp us</a>
+          <a class="btn alt" id="callSupport">📞 Call us</a>
+        </div>
+      </div>
     </div>
-    </div>
-  </section>
-</main>
+  </div>
+  <div class="tabbar" id="tabbar">
+    <button class="on" data-t="Chat" type="button"><span class="ic">💬</span>Chat<i id="chatBadge" hidden>0</i></button>
+    <button data-t="Order" type="button"><span class="ic">🛒</span>Order</button>
+    <button data-t="Hist" type="button"><span class="ic">🧾</span>My orders</button>
+    <button data-t="Shop" type="button"><span class="ic">🏪</span>Shop</button>
+  </div>
+  <div class="toast" id="appToast" hidden></div>
+</div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -194,16 +243,16 @@ const firebaseConfig = {
   measurementId: "G-HEMT0BJ3TK"
 };
 const OWNER_WHATSAPP = "919744390615";   // country code + number, no +
-const MIN_TOTAL_PACKS = 10;              // minimum packs per bulk order (change as you like)
+const MIN_TOTAL_PACKS = 10;              // minimum packs per bulk order
 const REVIEW_HOURS = 24;
 const PRODUCTS = [
-  { id: "joystick", name: "Joystick" },
-  { id: "palak", name: "Palak" },
-  { id: "murukku", name: "Murukku" },
-  { id: "kanthari", name: "Kanthari Murukku" },
-  { id: "butter", name: "Butter Murukku" },
-  { id: "bites", name: "Bites" },
-  { id: "bingo", name: "Bingo" }
+  { id: "joystick", name: "Joystick", img: "joystick.png" },
+  { id: "palak", name: "Palak", img: "palak.png" },
+  { id: "murukku", name: "Murukku", img: "laysmurukku.png" },
+  { id: "kanthari", name: "Kanthari Murukku", img: "kanthari.png" },
+  { id: "butter", name: "Butter Murukku", img: "butter.png" },
+  { id: "bites", name: "Bites", img: "bingo.png" },
+  { id: "bingo", name: "Bingo", img: "bingo.png" }
 ];
 /* ====================== */
 
@@ -211,22 +260,29 @@ const $ = id => document.getElementById(id);
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-let chat = null, curTab = "Chat", unreadN = 0;
 let uid = null, shop = null, gps = "", timer = null, unsubShop = null, unsubOrders = null, wantForm = false, wantNo = false;
+let chat = null, curTab = "Chat", unreadN = 0, lastOrders = [];
 
 const wa = text => `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(text)}`;
 $("waPersonal").href = wa("Hi Chipso Foods, I want to know where to buy your snacks.");
 $("waPending").href = wa("Hi Chipso Foods, I registered my shop for bulk orders. Please approve.");
 $("waRejected").href = wa("Hi Chipso Foods, my shop registration was not approved. Please help.");
+$("waSupport").href = wa("Hi Chipso Foods, I need help.");
+$("callSupport").href = "tel:+" + OWNER_WHATSAPP;
+$("minTxt").textContent = MIN_TOTAL_PACKS;
 
-function show(id) {
-  document.querySelectorAll(".screen").forEach(s => s.hidden = true);
-  $(id).hidden = false;
-  window.scrollTo(0, 0);
-}
 function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
 
-/* ---------- gate ---------- */
+/* ---------- screens ---------- */
+function setSteps(n) { document.querySelectorAll("#steps span").forEach(s => { const i = +s.dataset.s; s.className = i < n ? "done" : i === n ? "on" : ""; }); }
+function show(id) {
+  document.body.classList.remove("appmode"); $("appShell").hidden = true; $("flow").hidden = false;
+  document.querySelectorAll(".screen").forEach(s => s.hidden = true); $(id).hidden = false;
+  setSteps(id === "sPending" || id === "sRejected" ? 2 : id === "sForm" ? 1 : 1);
+  window.scrollTo(0, 0);
+}
+function showApp() { $("flow").hidden = true; $("appShell").hidden = false; document.body.classList.add("appmode"); window.scrollTo(0, 0); }
+
 $("gateYes").onclick = () => { wantForm = true; wantNo = false; show("sForm"); };
 $("gateNo").onclick = () => { wantNo = true; wantForm = false; show("sNo"); };
 $("noBack").onclick = () => { wantNo = false; show("sGate"); };
@@ -257,20 +313,16 @@ $("shopForm").addEventListener("submit", async e => {
   if (!uid) return err.textContent = "Connecting… try again in a moment.";
   const btn = $("submitShop"); btn.disabled = true;
   try {
-    await setDoc(doc(db, "shops", uid), {
-      shopName, ownerName, phone, location, mapLink: gps,
-      status: "pending", createdAt: serverTimestamp(), createdMs: Date.now()
-    });
+    await setDoc(doc(db, "shops", uid), { shopName, ownerName, phone, location, mapLink: gps, status: "pending", createdAt: serverTimestamp(), createdMs: Date.now() });
   } catch (x) {
     err.textContent = x.code === "permission-denied" ? "Permission denied. Publish the Firestore rules." : "Could not submit. Check internet and try again.";
   } finally { btn.disabled = false; }
 });
-
 $("reRegister").onclick = async () => {
   try { await deleteDoc(doc(db, "shops", uid)); wantForm = true; show("sForm"); } catch (x) { alert("Could not reset. Please contact us on WhatsApp."); }
 };
 
-/* ---------- routing by shop status ---------- */
+/* ---------- routing ---------- */
 function route() {
   clearInterval(timer);
   if ((!shop || shop.status !== "approved") && chat) { chat.destroy(); chat = null; }
@@ -278,138 +330,140 @@ function route() {
     if (unsubOrders) { unsubOrders(); unsubOrders = null; }
     return show(wantForm ? "sForm" : wantNo ? "sNo" : "sGate");
   }
-  if (shop.status === "approved") { show("sOrder"); setupOrder(); }
+  if (shop.status === "approved") { showApp(); setupApp(); }
   else if (shop.status === "rejected") show("sRejected");
   else { show("sPending"); setupPending(); }
 }
-
 function infoBox(box, s) {
   box.replaceChildren();
   [["Shop", s.shopName], ["Owner", s.ownerName], ["Phone", s.phone], ["Location", s.location]].forEach(([k, v]) => {
-    const p = el("div"); const b = el("b", k + ": "); p.append(b, document.createTextNode(v || "")); box.appendChild(p);
+    const p = el("div"); p.append(el("b", k + ": "), document.createTextNode(v || "")); box.appendChild(p);
   });
 }
-
 function setupPending() {
   infoBox($("pendingShop"), shop);
   const end = (shop.createdMs || Date.now()) + REVIEW_HOURS * 3600 * 1000;
   const tick = () => {
     const left = end - Date.now();
-    if (left <= 0) {
-      $("countdown").textContent = "00:00:00";
-      $("countdownNote").textContent = "Review is taking longer than usual. Please message us on WhatsApp.";
-      clearInterval(timer); return;
-    }
-    const h = String(Math.floor(left / 3600000)).padStart(2, "0");
-    const m = String(Math.floor(left % 3600000 / 60000)).padStart(2, "0");
-    const s = String(Math.floor(left % 60000 / 1000)).padStart(2, "0");
+    if (left <= 0) { $("countdown").textContent = "00:00:00"; $("countdownNote").textContent = "Review is taking longer than usual. Please message us on WhatsApp."; clearInterval(timer); return; }
+    const h = String(Math.floor(left / 3600000)).padStart(2, "0"), m = String(Math.floor(left % 3600000 / 60000)).padStart(2, "0"), s = String(Math.floor(left % 60000 / 1000)).padStart(2, "0");
     $("countdown").textContent = `${h}:${m}:${s}`;
   };
   tick(); timer = setInterval(tick, 1000);
 }
 
-/* ---------- order page ---------- */
-const qtyState = {};
+/* ---------- app shell ---------- */
+function toast(t) { const d = $("appToast"); d.textContent = t; d.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => d.hidden = true, 2600); }
+
+const qty = {};
 function buildProducts() {
-  const list = $("prodList"); if (list.childElementCount) return;
+  const g = $("pgrid"); if (g.childElementCount) return;
   PRODUCTS.forEach(p => {
-    qtyState[p.id] = 0;
-    const row = el("div", null, "prod");
-    const info = el("div"); info.append(el("b", p.name), el("span", "150g pack"));
-    const q = el("div", null, "qty");
-    const minus = el("button", "−"); minus.type = "button";
-    const inp = el("input"); inp.type = "number"; inp.min = 0; inp.max = 9999; inp.value = 0; inp.inputMode = "numeric";
-    const plus = el("button", "+"); plus.type = "button";
-    const set = v => { v = Math.max(0, Math.min(9999, parseInt(v, 10) || 0)); qtyState[p.id] = v; inp.value = v; updateTotal(); };
-    minus.onclick = () => set(qtyState[p.id] - 10 >= 0 && qtyState[p.id] >= 10 ? qtyState[p.id] - 10 : 0);
-    plus.onclick = () => set(qtyState[p.id] + 10);
-    inp.oninput = () => set(inp.value);
-    q.append(minus, inp, plus); row.append(info, q); list.appendChild(row);
+    qty[p.id] = 0;
+    const c = el("div", null, "pc"), im = el("div", null, "im");
+    const img = document.createElement("img"); img.src = p.img; img.alt = p.name; img.loading = "lazy"; img.onerror = () => { img.remove(); im.textContent = "🍿"; }; im.appendChild(img);
+    const bd = el("div", null, "bd"); bd.append(el("b", p.name), el("small", "150g pack"));
+    const q = el("div", null, "qty"), m = el("button", "−"), i = el("input"), a = el("button", "+");
+    m.type = a.type = "button"; i.type = "number"; i.min = 0; i.max = 9999; i.value = 0; i.inputMode = "numeric";
+    const set = v => { v = Math.max(0, Math.min(9999, parseInt(v, 10) || 0)); qty[p.id] = v; i.value = v; c.classList.toggle("has", v > 0); updateCart(); };
+    m.onclick = () => set(Math.max(0, qty[p.id] - 10)); a.onclick = () => set(qty[p.id] + 10); i.oninput = () => set(i.value);
+    c._set = set; p._card = c;
+    q.append(m, i, a); bd.appendChild(q); c.append(im, bd); g.appendChild(c);
   });
 }
-const total = () => Object.values(qtyState).reduce((a, b) => a + b, 0);
-function updateTotal() {
-  $("totalLine").textContent = `Total: ${total()} packs (minimum ${MIN_TOTAL_PACKS}). Buttons change quantity in steps of 10; you can also type any number.`;
+const total = () => Object.values(qty).reduce((a, b) => a + b, 0);
+function updateCart() {
+  const t = total(), kinds = PRODUCTS.filter(p => qty[p.id] > 0).length;
+  $("cartTotal").textContent = t + " packs";
+  $("cartSub").textContent = t ? `${kinds} product${kinds > 1 ? "s" : ""} • min ${MIN_TOTAL_PACKS}` : "Choose products above";
 }
 
-function setupOrder() {
-  $("orderShopName").textContent = shop.shopName;
-  infoBox($("orderShopInfo"), shop);
-  buildProducts(); updateTotal();
+function renderHist(rows) {
+  const box = $("myOrders"); box.replaceChildren();
+  if (!rows.length) { box.appendChild(el("p", "No orders yet. Tap Order to place your first one.", "hint")); return; }
+  const lab = { new: "🆕 New", confirmed: "✅ Confirmed", delivered: "🚚 Delivered", cancelled: "✖ Cancelled" };
+  rows.forEach(o => {
+    const h = el("div", null, "hist"), hd = el("div", null, "hd");
+    hd.append(el("span", lab[o.status] || o.status, "badge b-" + (o.status || "new")), el("small", new Date(o.createdMs || Date.now()).toLocaleString()));
+    const ul = el("ul"); (o.items || []).forEach(i => ul.appendChild(el("li", `${i.name} × ${i.qty}`)));
+    h.append(hd, ul, el("small", `${o.totalPacks || 0} packs` + (o.note ? " • " + o.note : "")));
+    const b = el("button", "🔁 Reorder", "btn small alt"); b.type = "button"; b.style.marginTop = "8px"; b.style.display = "flex";
+    b.onclick = () => { PRODUCTS.forEach(p => p._card && p._card._set(0)); (o.items || []).forEach(i => { const p = PRODUCTS.find(x => x.name === i.name); if (p && p._card) p._card._set(i.qty); }); gotoTab("Order"); toast("Items added — review and send"); };
+    h.appendChild(b); box.appendChild(h);
+  });
+}
+
+function setupApp() {
+  $("pName").textContent = shop.shopName; $("pOwner").textContent = shop.ownerName; $("pAv").textContent = (shop.shopName || "S").charAt(0).toUpperCase();
+  const info = $("pInfo"); info.replaceChildren();
+  [["Phone", shop.phone], ["Location", shop.location]].forEach(([k, v]) => { const d = el("div"); d.append(el("span", k), document.createTextNode(v || "")); info.appendChild(d); });
+  buildProducts(); updateCart();
   if (!chat) {
     chat = mountChat($("chatRoot"), {
       db, role: "shop", shopId: uid, shopName: shop.shopName, shop, products: PRODUCTS, minPacks: MIN_TOTAL_PACKS,
-      header: { title: "Chipso Foods", sub: "Chat with us • orders, questions, photos, voice" },
       onIncoming: () => { beep(); if (curTab !== "Chat") { unreadN++; $("chatBadge").textContent = unreadN; $("chatBadge").hidden = false; } }
     });
     chat.setActive(curTab === "Chat");
   }
   if (!unsubOrders) {
     unsubOrders = onSnapshot(query(collection(db, "orders"), where("shopId", "==", uid)), snap => {
-      const box = $("myOrders"); box.replaceChildren();
-      const rows = snap.docs.map(d => d.data()).sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0));
-      if (!rows.length) { box.appendChild(el("p", "No orders yet.", "hint")); return; }
-      rows.forEach(o => {
-        const h = el("div", null, "hist");
-        const top = el("div"); top.append(el("span", (o.status || "new").toUpperCase(), "badge b-" + (o.status || "new")), document.createTextNode(" "), el("small", new Date(o.createdMs || Date.now()).toLocaleString()));
-        h.append(top, el("div", (o.items || []).map(i => `${i.name} × ${i.qty}`).join(", ")));
-        if (o.note) h.appendChild(el("small", "Note: " + o.note));
-        box.appendChild(h);
-      });
-    }, () => {});
+      lastOrders = snap.docs.map(d => d.data()).sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0)); renderHist(lastOrders);
+    }, () => { });
   }
 }
 
+function gotoTab(t) {
+  curTab = t;
+  document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  ["Chat", "Order", "Hist", "Shop"].forEach(x => $("pane" + x).hidden = x !== t);
+  if (chat) chat.setActive(t === "Chat");
+  if (t === "Chat") { unreadN = 0; $("chatBadge").hidden = true; }
+}
+document.querySelectorAll("#tabbar button").forEach(b => b.onclick = () => gotoTab(b.dataset.t));
+
 $("sendOrder").onclick = async () => {
-  const err = $("orderErr"); err.textContent = ""; $("orderOk").hidden = true; $("waOrder").hidden = true;
-  const items = PRODUCTS.filter(p => qtyState[p.id] > 0).map(p => ({ name: p.name, qty: qtyState[p.id] }));
-  const totalPacks = total();
+  const err = $("orderErr"); err.textContent = "";
+  const items = PRODUCTS.filter(p => qty[p.id] > 0).map(p => ({ name: p.name, qty: qty[p.id] })), totalPacks = total();
   if (!items.length) return err.textContent = "Please choose at least one product.";
   if (totalPacks < MIN_TOTAL_PACKS) return err.textContent = `Minimum order is ${MIN_TOTAL_PACKS} packs.`;
-  const note = $("oNote").value.trim();
-  const btn = $("sendOrder"); btn.disabled = true;
+  const note = $("oNote").value.trim(), btn = $("sendOrder"); btn.disabled = true;
   try {
-    await addDoc(collection(db, "orders"), {
+    const ref = await addDoc(collection(db, "orders"), {
       shopId: uid, shopName: shop.shopName, ownerName: shop.ownerName, phone: shop.phone, location: shop.location, mapLink: shop.mapLink || "",
       items, totalPacks, note, status: "new", createdAt: serverTimestamp(), createdMs: Date.now()
     });
-    $("orderOk").textContent = "✅ Order sent! We will confirm shortly.";
-    $("orderOk").hidden = false;
-    const msg = `New order from ${shop.shopName} (${shop.phone})\n` + items.map(i => `• ${i.name} × ${i.qty}`).join("\n") + (note ? `\nNote: ${note}` : "");
-    $("waOrder").href = wa(msg); $("waOrder").hidden = false;
-    PRODUCTS.forEach(p => qtyState[p.id] = 0);
-    document.querySelectorAll("#prodList input").forEach(i => i.value = 0);
-    $("oNote").value = ""; updateTotal();
+    if (chat) await chat.post({ type: "order", items, total: totalPacks, note, orderId: ref.id });
+    PRODUCTS.forEach(p => p._card && p._card._set(0)); $("oNote").value = "";
+    gotoTab("Chat"); toast("✅ Order sent to Chipso");
   } catch (x) {
     err.textContent = x.code === "permission-denied" ? "Your shop is not approved yet or rules are not published." : "Could not send order. Try again.";
   } finally { btn.disabled = false; }
 };
-
-/* ---------- tabs ---------- */
-document.querySelectorAll("#shopTabs .t").forEach(b => b.onclick = () => {
-  curTab = b.dataset.t;
-  document.querySelectorAll("#shopTabs .t").forEach(x => x.classList.toggle("on", x === b));
-  ["Chat", "Order", "Hist"].forEach(t => $("tab" + t).hidden = t !== curTab);
-  if (chat) chat.setActive(curTab === "Chat");
-  if (curTab === "Chat") { unreadN = 0; $("chatBadge").hidden = true; }
-});
 
 /* ---------- auth + live shop doc ---------- */
 onAuthStateChanged(auth, user => {
   if (!user) { signInAnonymously(auth).catch(() => { show("sGate"); }); return; }
   uid = user.uid;
   if (unsubShop) unsubShop();
-  unsubShop = onSnapshot(doc(db, "shops", uid), snap => {
-    shop = snap.exists() ? snap.data() : null;
-    route();
-  }, () => show("sGate"));
+  unsubShop = onSnapshot(doc(db, "shops", uid), snap => { shop = snap.exists() ? snap.data() : null; route(); }, () => show("sGate"));
 });
 
-/* ---------- install (APK-like) ---------- */
+/* phone keyboard: keep the app inside the visible area */
+if (window.visualViewport) {
+  const fit = () => {
+    const s = $("appShell");
+    if (s.hidden || innerWidth >= 600) { s.style.height = ""; return; }
+    s.style.height = visualViewport.height + "px"; window.scrollTo(0, 0);
+  };
+  visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit);
+  window.addEventListener("orientationchange", fit);
+}
+
+/* ---------- install ---------- */
 let deferred;
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("installBtn").style.display = "inline-flex"; });
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("installBtn").style.display = "grid"; });
 $("installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("installBtn").style.display = "none"; };
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
 </script>
 </body>
 </html>
