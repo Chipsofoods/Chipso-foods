@@ -102,7 +102,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--orange);background:#f
 .info div{padding:11px 0;border-bottom:1px solid rgba(15,23,42,.06);font-size:.92rem}.info div:last-child{border:0}
 .info span{display:block;color:var(--mut);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 .toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:22px;font-size:.85rem;z-index:30;white-space:nowrap}
-#installBtn{display:none}
+#installTop{margin:16px auto 0;display:block;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);padding:11px 22px;border-radius:30px;box-shadow:0 8px 20px rgba(234,88,12,.35)}#installTop[hidden],#installBtn[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -115,6 +115,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--orange);background:#f
     <h1>Chipso Foods</h1>
     <p>WHOLESALE PARTNER PORTAL</p>
     <div class="steps" id="steps"><span data-s="1">1 Shop</span><span data-s="2">2 Approval</span><span data-s="3">3 Order</span></div>
+    <button id="installTop" type="button">⬇ Install Chipso app</button>
   </div>
 
   <section class="screen card" id="sLoading"><p>Loading…</p></section>
@@ -185,7 +186,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--orange);background:#f
   <div class="ah">
     <img src="logo.png" alt="Chipso" onerror="this.style.visibility='hidden'">
     <div class="tt"><b>Chipso Foods <i>✓</i></b><small>Official wholesale support</small></div>
-    <button class="ib" id="installBtn" type="button" title="Install app">⬇</button>
+    <button class="ib" id="installBtn" type="button" title="Install app" hidden>⬇</button>
     <a href="index.html" title="Home">🏠</a>
   </div>
   <div class="pane">
@@ -228,6 +229,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--orange);background:#f
 </div>
 
 <script type="module">
+import { initInstall } from "./install.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFirestore, doc, setDoc, deleteDoc, addDoc, collection, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
@@ -464,9 +466,8 @@ if (window.visualViewport) {
 }
 
 /* ---------- install ---------- */
-let deferred;
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("installBtn").style.display = "grid"; });
-$("installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("installBtn").style.display = "none"; };
+const ix = initInstall({ name: "Chipso", icon: "icon-192.png", key: "shop", offset: () => document.body.classList.contains("appmode") ? 88 : 12 });
+ix.bindButton($("installTop")); ix.bindButton($("installBtn"));
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
 </script>
 </body>
