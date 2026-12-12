@@ -66,10 +66,13 @@ button{font:inherit}
 
 /* avatars, pills */
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:0 0 auto}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.pill{border:1.5px solid #e2e8f0;background:#fff;border-radius:24px;padding:8px 16px;font-weight:700;cursor:pointer;color:#334155}
+.pills{display:flex;gap:4px;flex-wrap:nowrap;margin-bottom:14px}
+.pill{flex:1 1 auto;min-width:0;border:1.5px solid #e2e8f0;background:#fff;border-radius:24px;padding:8px 3px;font-size:.72rem;white-space:nowrap;text-align:center;font-weight:700;cursor:pointer;color:#334155}
 .pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.pill i{font-style:normal;background:#ef4444;color:#fff;border-radius:12px;padding:0 7px;margin-left:5px;font-size:.72rem}
+.pill i{font-style:normal;background:#ef4444;color:#fff;border-radius:12px;padding:0 6px;margin-left:4px;font-size:.66rem}
+.acts.one{flex-wrap:nowrap;gap:6px}.acts.one .btn{flex:0 1 auto;padding:8px 11px;font-size:.78rem;white-space:nowrap}
+.dl{color:#166534;font-weight:700}
+.dtools{display:flex;justify-content:flex-end;margin:-4px 0 12px}
 .badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:.72rem;font-weight:800}
 .b-pending{background:#fef3c7;color:#92400e}.b-approved{background:#dcfce7;color:#166534}.b-rejected{background:#fee2e2;color:#991b1b}
 .b-new{background:#dbeafe;color:#1e40af}.b-confirmed{background:#fef3c7;color:#92400e}.b-delivered{background:#dcfce7;color:#166534}.b-cancelled{background:#fee2e2;color:#991b1b}
@@ -103,7 +106,7 @@ button{font:inherit}
 @media (max-width:860px){
   #app{grid-template-columns:1fr;grid-template-rows:1fr auto;height:100dvh}
   .rail{order:2;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;justify-content:space-around}
-  .logo,.rail .sp,.who{display:none}
+  .logo,.rail .sp,.who,#logoutBtn{display:none}
   .nav{flex-direction:column;gap:2px;padding:7px 4px;font-size:.66rem;justify-content:center;text-align:center;position:relative;flex:1;min-width:0}
   .nav .bd{position:absolute;top:2px;right:8%;margin:0;font-size:.62rem}
   .nav .ic{font-size:1.25rem}
@@ -162,7 +165,7 @@ import { initInstall } from "./install.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFirestore, collection, doc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import { mountChat, beep } from "./chat.js";
+import { mountChat, beep, confirmOrder, setOrderStatus, fmtDate, injectCSS } from "./chat.js";
 
 /* ====== SETTINGS ====== */
 const firebaseConfig = {
@@ -183,8 +186,10 @@ const QUICK = ["👋 Hello! How can I help?", "✅ Order confirmed", "🚚 Out f
 
 const app = initializeApp(firebaseConfig, "chipso-admin"), auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
+injectCSS();
 const st = { view: "dash", shopF: "pending", orderF: "all", sel: null, q: "" };
-let shops = [], orders = [], metas = {}, chat = null, unsubs = [], firstMeta = true;
+let shops = [], orders = [], metas = {}, chat = null, unsubs = [], firstMeta = true, firstOrders = true;
+const LS = { get(k) { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } }, set(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) { } } };
 
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const hue = s => { let h = 0; for (const c of String(s || "?")) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
@@ -209,11 +214,16 @@ onAuthStateChanged(auth, user => {
     $("loginBox").hidden = true; $("app").hidden = false; $("who").textContent = user.email;
     if ("Notification" in window && Notification.permission === "default") $("alertBtn").hidden = false;
     unsubs.push(onSnapshot(collection(db, "shops"), s => { shops = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }, e => alert("Shops: " + e.message)));
-    unsubs.push(onSnapshot(collection(db, "orders"), s => { orders = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }, e => alert("Orders: " + e.message)));
+    firstOrders = true;
+    unsubs.push(onSnapshot(collection(db, "orders"), s => {
+      s.docChanges().forEach(ch => { if (!firstOrders && ch.type === "added" && !ch.doc.metadata.hasPendingWrites) notifyOrder({ id: ch.doc.id, ...ch.doc.data() }); });
+      firstOrders = false; orders = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll();
+    }, e => alert("Orders: " + e.message)));
     firstMeta = true;
     unsubs.push(onSnapshot(collection(db, "chats"), s => {
       s.docChanges().forEach(ch => {
         const d = ch.doc.data(), prev = metas[ch.doc.id]; metas[ch.doc.id] = d;
+        if (prev && d.lastMs === prev.lastMs && d.adminSeenMs === prev.adminSeenMs && d.lastText === prev.lastText) return;   // typing / online pings: no re-render
         if (!firstMeta && ch.type !== "removed" && d.lastFrom === "shop" && (!prev || (d.lastMs || 0) > (prev.lastMs || 0)) && d.lastMs > Date.now() - 30000) notifyNew(ch.doc.id, d);
       });
       firstMeta = false; renderAll();
@@ -234,6 +244,15 @@ function notifyNew(shopId, d) {
   document.body.appendChild(t); setTimeout(() => t.remove(), 6000);
   if ("Notification" in window && Notification.permission === "granted" && document.visibilityState !== "visible") {
     try { new Notification("Chipso • " + (d.shopName || "Shop"), { body: d.lastText || "New message", icon: "logo.png" }); } catch (e) { }
+  }
+}
+function notifyOrder(o) {
+  beep();
+  const t = el("div", "toast", `📦 New order: ${o.shopName || "Shop"} (${o.totalPacks || 0} packs)`);
+  t.onclick = () => { t.remove(); st.view = "orders"; st.orderF = "new"; switchView(); };
+  document.body.appendChild(t); setTimeout(() => t.remove(), 6000);
+  if ("Notification" in window && Notification.permission === "granted" && document.visibilityState !== "visible") {
+    try { new Notification("Chipso • New order", { body: `${o.shopName || "Shop"} · ${o.totalPacks || 0} packs`, icon: "logo.png" }); } catch (e) { }
   }
 }
 $("alertBtn").onclick = async () => { try { await Notification.requestPermission(); } catch (e) { } $("alertBtn").hidden = true; };
@@ -260,32 +279,45 @@ function renderAll() {
 /* ---------- dashboard ---------- */
 function renderDash() {
   const v = $("vDash"); v.replaceChildren();
-  const today = new Date().toDateString();
+  const today = new Date().toDateString(), base = LS.get("ad-base"), clr = LS.get("ad-clear");
+  const sOrders = orders.filter(o => (o.createdMs || 0) > base);
+  const tools = el("div", "dtools"); tools.appendChild(btn("🧹 Clear", "d", openClear)); v.appendChild(tools);
   const kp = [
     ["Pending shops", shops.filter(s => s.status === "pending").length, "#fde68a"],
     ["Approved shops", shops.filter(s => s.status === "approved").length, "#bbf7d0"],
     ["New orders", orders.filter(o => o.status === "new").length, "#bfdbfe"],
     ["Unread chats", Object.values(metas).filter(unread).length, "#fecaca"],
-    ["Orders today", orders.filter(o => new Date(o.createdMs || 0).toDateString() === today).length, "#e9d5ff"],
-    ["Packs delivered", orders.filter(o => o.status === "delivered").reduce((a, o) => a + (o.totalPacks || 0), 0), "#fed7aa"]
+    ["Orders today", sOrders.filter(o => new Date(o.createdMs || 0).toDateString() === today).length, "#e9d5ff"],
+    ["Packs delivered", sOrders.filter(o => o.status === "delivered").reduce((a, o) => a + (o.totalPacks || 0), 0), "#fed7aa"]
   ];
   const k = el("div", "kpis"); kp.forEach(([l, n, c]) => { const d = el("div", "kpi"); d.style.setProperty("--c", c); d.append(el("b", null, String(n)), el("span", null, l)); k.appendChild(d); }); v.appendChild(k);
 
   const p = el("div", "panel"); p.appendChild(el("h3", null, "Orders — last 7 days"));
   const ch = el("div", "chart"), days = [];
   for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
-  const counts = days.map(d => orders.filter(o => new Date(o.createdMs || 0).toDateString() === d.toDateString()).length), mx = Math.max(1, ...counts);
+  const counts = days.map(d => sOrders.filter(o => new Date(o.createdMs || 0).toDateString() === d.toDateString()).length), mx = Math.max(1, ...counts);
   days.forEach((d, i) => { const c = el("div"); const bar = el("i"); bar.style.height = Math.max(4, counts[i] / mx * 100) + "px"; c.append(el("em", null, String(counts[i])), bar, el("span", null, d.toLocaleDateString([], { weekday: "short" }))); ch.appendChild(c); });
   p.appendChild(ch); v.appendChild(p);
 
   const a = el("div", "panel"); a.appendChild(el("h3", null, "Needs your attention"));
   const todo = [];
-  shops.filter(s => s.status === "pending").forEach(s => todo.push({ t: "🏪 New shop request: " + s.shopName, sub: s.ownerName + " · " + s.phone, go: () => { st.view = "shops"; st.shopF = "pending"; switchView(); } }));
-  orders.filter(o => o.status === "new").forEach(o => todo.push({ t: `📦 New order: ${o.shopName} (${o.totalPacks} packs)`, sub: new Date(o.createdMs || 0).toLocaleString(), go: () => { st.view = "orders"; st.orderF = "new"; switchView(); } }));
-  Object.entries(metas).filter(([, m]) => unread(m)).forEach(([id, m]) => todo.push({ t: `💬 ${m.shopName || "Shop"}: ${m.lastText}`, sub: shortTime(m.lastMs), go: () => { st.view = "chats"; st.sel = id; switchView(); openChat(id); } }));
+  shops.filter(s => s.status === "pending" && (s.createdMs || 0) > clr).forEach(s => todo.push({ t: "🏪 New shop request: " + s.shopName, sub: s.ownerName + " · " + s.phone, go: () => { st.view = "shops"; st.shopF = "pending"; switchView(); } }));
+  orders.filter(o => o.status === "new" && (o.createdMs || 0) > clr).forEach(o => todo.push({ t: `📦 New order: ${o.shopName} (${o.totalPacks} packs)`, sub: new Date(o.createdMs || 0).toLocaleString(), go: () => { st.view = "orders"; st.orderF = "new"; switchView(); } }));
+  Object.entries(metas).filter(([, m]) => unread(m) && (m.lastMs || 0) > clr).forEach(([id, m]) => todo.push({ t: `💬 ${m.shopName || "Shop"}: ${m.lastText}`, sub: shortTime(m.lastMs), go: () => { st.view = "chats"; st.sel = id; switchView(); openChat(id); } }));
   if (!todo.length) a.appendChild(el("div", "empty", "All caught up ✅"));
   todo.slice(0, 12).forEach(x => { const r = el("div", "rowline"); const m = el("div"); m.append(el("b", null, x.t), el("div", "meta", x.sub)); r.appendChild(m); r.onclick = x.go; a.appendChild(r); });
   v.appendChild(a);
+}
+
+function openClear() {
+  const d = el("div", "cx-dlg"), box = el("div", "box"); d.appendChild(box);
+  box.append(el("h3", null, "🧹 Clear dashboard"), el("p", null, "Your shops and orders are NOT deleted — this only tidies this screen."));
+  const row = (label, fn, cls) => { const b = el("button", "cx-btn" + (cls ? " alt" : ""), label); b.type = "button"; b.style.cssText = "width:100%;margin-top:8px"; b.onclick = () => { d.remove(); fn(); renderAll(); }; box.appendChild(b); };
+  row("Clear “Needs your attention” list", () => LS.set("ad-clear", Date.now()));
+  row("Reset counters & 7-day chart to zero", () => { if (confirm("Reset orders today, packs delivered and the chart? Orders stay safe in the Orders tab.")) LS.set("ad-base", Date.now()); }, true);
+  row("Show everything again", () => { LS.set("ad-clear", 0); LS.set("ad-base", 0); }, true);
+  const c = el("button", "cx-btn alt", "Close"); c.type = "button"; c.style.cssText = "width:100%;margin-top:8px;border-color:#94a3b8;color:#475569"; c.onclick = () => d.remove(); box.appendChild(c);
+  document.body.appendChild(d);
 }
 
 /* ---------- chats ---------- */
@@ -308,6 +340,7 @@ function openChat(id) {
   const room = $("croom"); room.replaceChildren(); const holder = el("div"); holder.style.height = "100%"; room.appendChild(holder);
   chat = mountChat(holder, { db, role: "admin", shopId: id, shopName: s.shopName, header: { title: s.shopName, sub: s.ownerName + " · " + s.phone }, quick: QUICK, onIncoming: () => beep() });
   const bk = el("button", "btn s d back", "←"); bk.type = "button"; bk.onclick = () => { $("chatwrap").classList.remove("room"); }; chat.actions.append(bk);
+  chat.actions.append(link("WhatsApp", waLink(s.phone, `Hi ${s.ownerName}, this is Chipso Foods.`), "g"));
   chat.actions.append(link("📞", "tel:+91" + s.phone, "d"));
   chat.actions.children[0].style.order = -1;
 }
@@ -319,7 +352,7 @@ function renderShops() {
   const pills = el("div", "pills");
   [["pending", "Pending"], ["approved", "Approved"], ["rejected", "Rejected"]].forEach(([k, l]) => {
     const b = el("button", "pill" + (st.shopF === k ? " on" : ""), l); b.type = "button";
-    const n = shops.filter(s => s.status === k).length; if (n) b.appendChild(el("i", null, String(n)));
+    const n = shops.filter(s => s.status === k).length; if (n && k === "pending") b.appendChild(el("i", null, String(n)));
     b.onclick = () => { st.shopF = k; renderShops(); }; pills.appendChild(b);
   });
   v.appendChild(pills);
@@ -329,13 +362,12 @@ function renderShops() {
     const t = el("div"); t.append(el("h3", null, s.shopName || "(no name)"), el("span", "badge b-" + s.status, s.status)); hd.appendChild(t); c.appendChild(hd);
     c.append(el("div", "meta", "👤 " + s.ownerName), el("div", "meta", "📞 " + s.phone), el("div", "meta", "📍 " + s.location));
     if (s.status === "pending") { const left = (s.createdMs || 0) + REVIEW_HOURS * 3600000 - Date.now(); c.appendChild(el("div", "meta" + (left <= 0 ? " late" : ""), left > 0 ? `⏳ ${Math.floor(left / 3600000)}h ${Math.floor(left % 3600000 / 60000)}m left to review` : "⚠ 24-hour window passed")); }
-    const a = el("div", "acts");
+    const a = el("div", "acts one");
     if (s.status !== "approved") a.appendChild(btn("✔ Accept", "g", () => setShop(s.id, "approved")));
     if (s.status !== "rejected") a.appendChild(btn(s.status === "approved" ? "⛔ Block" : "✖ Reject", "r", () => { if (confirm("Are you sure?")) setShop(s.id, "rejected"); }));
-    if (s.status === "approved") a.appendChild(btn("💬 Chat", "", () => { st.view = "chats"; switchView(); openChat(s.id); }));
-    a.appendChild(link("📞 Call", "tel:+91" + s.phone, "d")); a.appendChild(link("WhatsApp", waLink(s.phone, `Hi ${s.ownerName}, this is Chipso Foods.`), "g"));
+    if (s.status === "pending") a.appendChild(link("📞", "tel:+91" + s.phone, "d"));
     if (s.mapLink) a.appendChild(link("📍 Map", s.mapLink, "o"));
-    a.appendChild(btn("🗑", "d", () => { if (confirm("Delete this shop record?")) deleteDoc(doc(db, "shops", s.id)).catch(e => alert(e.message)); }));
+    a.appendChild(btn("🗑 Delete", "d", () => { if (confirm("Delete this shop record?")) deleteDoc(doc(db, "shops", s.id)).catch(e => alert(e.message)); }));
     c.appendChild(a); g.appendChild(c);
   });
   if (!g.children.length) g.appendChild(el("div", "empty", "Nothing here."));
@@ -343,7 +375,7 @@ function renderShops() {
 }
 
 /* ---------- orders ---------- */
-const setOrder = (id, status) => updateDoc(doc(db, "orders", id), { status, updatedMs: Date.now() }).catch(e => alert(e.message));
+const setOrder = (o, status) => setOrderStatus(db, o, status).catch(e => alert(e.message));
 function renderOrders() {
   const v = $("vOrders"); v.replaceChildren();
   const pills = el("div", "pills");
@@ -360,11 +392,13 @@ function renderOrders() {
     c.appendChild(el("div", "meta", new Date(o.createdMs || 0).toLocaleString() + " · " + (o.totalPacks || 0) + " packs"));
     (o.items || []).forEach(i => c.appendChild(el("div", "meta", `• ${i.name} × ${i.qty}`)));
     if (o.note) c.appendChild(el("div", "meta", "📝 " + o.note));
+    if (o.deliveryDate && o.status !== "cancelled") c.appendChild(el("div", "meta dl", "📅 Delivery: " + fmtDate(o.deliveryDate)));
     c.append(el("div", "meta", "📞 " + o.phone), el("div", "meta", "📍 " + o.location));
     const a = el("div", "acts");
-    if (o.status === "new") a.appendChild(btn("✔ Confirm", "g", () => setOrder(o.id, "confirmed")));
-    if (o.status === "new" || o.status === "confirmed") a.appendChild(btn("🚚 Delivered", "g", () => setOrder(o.id, "delivered")));
-    if (o.status !== "cancelled" && o.status !== "delivered") a.appendChild(btn("✖ Cancel", "r", () => { if (confirm("Cancel this order?")) setOrder(o.id, "cancelled"); }));
+    if (o.status === "new") a.appendChild(btn("✔ Confirm", "g", () => confirmOrder(db, o)));
+    if (o.status === "confirmed") a.appendChild(btn("📅 Date", "o", () => confirmOrder(db, o)));
+    if (o.status === "new" || o.status === "confirmed") a.appendChild(btn("🚚 Delivered", "g", () => setOrder(o, "delivered")));
+    if (o.status !== "cancelled" && o.status !== "delivered") a.appendChild(btn("✖ Cancel", "r", () => { if (confirm("Cancel this order?")) setOrder(o, "cancelled"); }));
     a.appendChild(btn("💬 Chat", "", () => { st.view = "chats"; switchView(); openChat(o.shopId); }));
     a.appendChild(link("📞 Call", "tel:+91" + o.phone, "d"));
     if (o.mapLink) a.appendChild(link("📍 Map", o.mapLink, "o"));
