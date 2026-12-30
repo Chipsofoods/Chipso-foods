@@ -47,7 +47,7 @@ button{font:inherit}
 .top h2{margin-right:auto}
 .top input:focus{border-color:var(--orange);background:#fff}
 .view{flex:1;min-height:0;overflow-y:auto;padding:20px 22px 40px}
-.view.chats{padding:0;overflow:hidden}
+.view.chats{padding:0;overflow:hidden;position:relative}
 
 /* dashboard */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
@@ -88,7 +88,7 @@ button{font:inherit}
 .empty{text-align:center;color:var(--mut);padding:50px 10px}
 
 /* chats */
-.chatwrap{display:grid;grid-template-columns:340px 1fr;height:100%}
+.chatwrap{display:grid;grid-template-columns:340px 1fr;grid-template-rows:minmax(0,1fr);position:absolute;inset:0}
 .clist{background:#fff;border-right:1px solid var(--line);overflow-y:auto}
 .crow{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;border-bottom:1px solid var(--line)}
 .crow:hover{background:#fff7ed}.crow.on{background:#ffedd5}
@@ -97,7 +97,8 @@ button{font:inherit}
 .crow small{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crow .rt{text-align:right;font-size:.7rem;color:var(--mut)}
 .crow .un{display:inline-block;background:#16a34a;color:#fff;border-radius:12px;padding:1px 8px;font-weight:800;margin-top:3px}
-.croom{min-width:0;height:100%;background:#fdf6ee}
+.croom{min-width:0;min-height:0;height:100%;background:#fdf6ee;position:relative;overflow:hidden}
+.croom>div:not(.ph){position:absolute;inset:0}
 .croom .ph{height:100%;display:grid;place-items:center;color:var(--mut);text-align:center;padding:20px}
 .back{display:none}
 
@@ -114,7 +115,8 @@ button{font:inherit}
   .top{padding:10px 14px;flex-wrap:wrap}.top h2{font-size:1.05rem}.top input{max-width:none;flex:1 1 100%;order:5;margin-left:0}.top .tb{padding:7px 12px}
   .view{padding:14px 12px 24px}
   .grid{grid-template-columns:1fr}
-  .chatwrap{grid-template-columns:1fr}
+  .chatwrap{grid-template-columns:minmax(0,1fr)}
+  body.inroom .top{display:none}
   .chatwrap .croom{display:none}
   .chatwrap.room .clist{display:none}.chatwrap.room .croom{display:block}
   .back{display:inline-flex}
@@ -263,6 +265,7 @@ document.querySelectorAll(".nav[data-v]").forEach(b => b.onclick = () => { st.vi
 function switchView() {
   document.querySelectorAll(".nav[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === st.view));
   ["dash", "chats", "shops", "orders"].forEach(v => $("v" + v[0].toUpperCase() + v.slice(1)).hidden = st.view !== v);
+  document.body.classList.toggle("inroom", st.view === "chats" && $("chatwrap").classList.contains("room"));
   $("title").textContent = TITLES[st.view]; $("search").hidden = st.view === "dash";
   renderAll();
 }
@@ -335,11 +338,11 @@ function renderChatList() {
 function openChat(id) {
   const s = shops.find(x => x.id === id); if (!s) return;
   st.sel = id; renderChatList();
-  $("chatwrap").classList.add("room");
+  $("chatwrap").classList.add("room"); document.body.classList.add("inroom");
   if (chat) chat.destroy();
   const room = $("croom"); room.replaceChildren(); const holder = el("div"); holder.style.height = "100%"; room.appendChild(holder);
   chat = mountChat(holder, { db, role: "admin", shopId: id, shopName: s.shopName, header: { title: s.shopName, sub: s.ownerName + " · " + s.phone }, quick: QUICK, onIncoming: () => beep() });
-  const bk = el("button", "btn s d back", "←"); bk.type = "button"; bk.onclick = () => { $("chatwrap").classList.remove("room"); }; chat.actions.append(bk);
+  const bk = el("button", "btn s d back", "←"); bk.type = "button"; bk.onclick = () => { $("chatwrap").classList.remove("room"); document.body.classList.remove("inroom"); }; chat.actions.append(bk);
   chat.actions.append(link("WhatsApp", waLink(s.phone, `Hi ${s.ownerName}, this is Chipso Foods.`), "g"));
   chat.actions.append(link("📞", "tel:+91" + s.phone, "d"));
   chat.actions.children[0].style.order = -1;
